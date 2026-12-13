@@ -2,972 +2,441 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Axel Castorena Rivera</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axel Castorena Rivera | Game Designer, Engineer, Project Manager</title>
+<meta name="description" content="Portfolio of Axel Castorena Rivera: game design, engineering and project management.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@300;400;600&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Big+Shoulders+Stencil+Display:wght@800&family=Reenie+Beanie&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Martian+Mono:wght@500;600&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0d0d0f;
-    --surface: #131316;
-    --surface2: #1a1a1f;
-    --surface3: #111114;
-    --border: #2a2a32;
-    --accent: #c8f542;
-    --accent2: #7c6af7;
-    --text: #e8e8ec;
-    --muted: #6b6b7a;
-    --mono: 'Share Tech Mono', monospace;
-    --sans: 'Outfit', sans-serif;
-    --display: 'Space Grotesk', sans-serif;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.6; overflow-x: hidden; }
-  body::before { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px); pointer-events: none; z-index: 9999; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+a:hover{opacity:.75}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none !important}
+.skin{min-height:100vh;animation:skinIn .45s ease}
+@keyframes skinIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.skin{animation:none}html{scroll-behavior:auto}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px 96px}
+.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:18px 0}
+.top nav,.contact nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+.top nav a,.contact nav a{text-decoration:none;font-weight:500}
+.theme{display:flex}
+.theme button{border:0;background:transparent;color:inherit;padding:8px 12px;min-height:36px;font-size:13px}
+.focus{display:flex;flex-wrap:wrap;gap:6px}
+.focus button{min-height:44px}
+.glinks{display:flex;flex-wrap:wrap;gap:16px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:640px){.wrap{padding:0 20px 72px}}
 
-  /* NAV */
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 3rem; background: rgba(13,13,15,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-  .nav-logo { font-family: var(--mono); font-size: 0.85rem; color: var(--accent); letter-spacing: 0.08em; }
-  .lang-toggle { display: flex; gap: 0.3rem; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 0.25rem; }
-  .lang-btn { font-family: var(--mono); font-size: 0.7rem; padding: 0.3rem 0.7rem; border: none; border-radius: 4px; cursor: pointer; background: transparent; color: var(--muted); letter-spacing: 0.1em; transition: all 0.2s; }
-  .lang-btn.active { background: var(--accent); color: #0d0d0f; font-weight: 600; }
+/* ---------- Game Design: dossier ---------- */
+.skin-design{--bg:#1A1917;--grid:#262420;--ink:#ECE4D2;--muted:#A79E8A;--line:#4A463E;--card:#23211E;--folder:#2E2B26;--tape:#6B5E43;--red:#E8664A;--photo:#ECE4D2;
+font-family:'Archivo',sans-serif;font-stretch:100%;background-color:var(--bg);color:var(--ink);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+[data-theme=light] .skin-design{--bg:#EDE7D8;--grid:#DCD4C1;--ink:#1D1C19;--muted:#5A564C;--line:#BDB4A0;--card:#F6F1E5;--folder:#D9CBA6;--tape:#C9B98F;--red:#B3321C;--photo:#FFFFFF}
+.skin-design .lbl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.skin-design .red{color:var(--red)}
+.skin-design .top{border-bottom:2px solid var(--ink)}
+.skin-design .theme{border:1.5px solid var(--ink)}
+.skin-design .theme button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.skin-design .focus{padding-top:28px}
+.skin-design .focus button{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:12px 18px 10px;border:1.5px solid var(--ink);border-bottom:0;background:var(--card);color:var(--ink)}
+.skin-design .focus button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.skin-design .hero{display:flex;flex-wrap:wrap;gap:56px;padding-bottom:72px;align-items:flex-start;border-top:2px solid var(--ink)}
+.skin-design .hero-text{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px;padding-top:44px}
+.skin-design .hero-text p{margin:0}
+.skin-design h1{margin:0;font-weight:800;font-stretch:75%;font-size:clamp(56px,8vw,116px);line-height:.92;letter-spacing:-.02em}
+.skin-design .lead{font-size:19px;line-height:1.6}
+.skin-design .facts{margin:0;display:grid;grid-template-columns:150px 1fr;border-top:1.5px solid var(--ink);font-size:16px}
+.skin-design .facts dt{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:13px 0;border-bottom:1px solid var(--line)}
+.skin-design .facts dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.45}
+.skin-design .hero-photo{flex:1 1 400px;min-width:0;position:relative;padding:64px 16px 0}
+.skin-design figure{margin:0;background:var(--photo);padding:14px 14px 18px;transform:rotate(-2deg)}
+.skin-design figure img{width:100%;height:400px;object-fit:cover;display:block}
+.skin-design figcaption{margin-top:12px;color:#1D1C19 !important}
+.skin-design .tape{position:absolute;top:44px;left:44%;width:110px;height:30px;background:var(--tape);opacity:.9;transform:rotate(4deg)}
+.skin-design .stamp{position:absolute;top:100px;right:-6px;border:3px solid var(--red);color:var(--red);background:var(--bg);font-family:'Big Shoulders Stencil Display',sans-serif;font-weight:800;font-size:22px;padding:4px 10px;transform:rotate(8deg);text-transform:uppercase}
+.skin-design .note{margin:22px 0 0 24px;font-family:'Reenie Beanie',cursive;font-size:30px;line-height:1;color:var(--red)}
+.skin-design .block{border-top:2px solid var(--ink);padding-top:24px;margin-top:88px}
+.skin-design .hero+.block{margin-top:0}
+.skin-design h2{margin:0 0 28px;font-weight:800;font-stretch:75%;font-size:52px;line-height:1}
+.skin-design .bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline}
+.skin-design .bhead h2{margin:0}
+.skin-design .intro{margin:14px 0 28px;font-size:17px;line-height:1.6;max-width:760px}
+.skin-design .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.skin-design .game{display:flex;flex-direction:column}
+.skin-design .ftab{align-self:flex-start;background:var(--folder);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px 6px;border:1.5px solid var(--ink);border-bottom:0}
+.skin-design .gcard{background:var(--card);border:1.5px solid var(--ink);padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.skin-design .gcard img,.skin-design .slot{width:100%;height:170px;object-fit:cover;display:block}
+.skin-design .slot{background:var(--folder);display:flex;align-items:center;justify-content:center;font-weight:800;font-stretch:75%;font-size:34px;color:var(--muted)}
+.skin-design .gcard h3{margin:0;font-size:22px;font-weight:700}
+.skin-design .gcard p{margin:0;font-size:15.5px;line-height:1.5}
+.skin-design .gcard .glinks{margin-top:auto;color:var(--red)}
+.skin-design .stabs{display:flex;flex-wrap:wrap;gap:4px}
+.skin-design .stabs button{font-size:13px;font-weight:600;padding:10px 14px 8px;min-height:44px;border:1.5px solid var(--line);border-bottom:0;margin-bottom:-1.5px;background:var(--folder);color:var(--muted)}
+.skin-design .stabs button[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--ink)}
+.skin-design .sbox{background:var(--card);border:1.5px solid var(--ink);padding:32px}
+.skin-design .spanel{display:flex;flex-direction:column;gap:18px}
+.skin-design .shead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
+.skin-design .shead h3{margin:0;font-size:30px;font-weight:800;font-stretch:85%}
+.skin-design .spanel>p{margin:0;font-size:16.5px;line-height:1.65;max-width:900px}
+.skin-design .chip{font-size:13px;font-weight:500;border:1px solid var(--line);padding:6px 10px}
+.skin-design .docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding-top:8px}
+.skin-design .doc{background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column}
+.skin-design .doc img{width:100%;height:150px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.skin-design .doc>div{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.skin-design .doc strong{font-size:17px}
+.skin-design .doc .sub{font-size:14.5px;line-height:1.45;color:var(--muted)}
+.skin-design .doc .glinks{margin-top:auto;padding-top:6px;font-size:14px}
+.skin-design .also{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.skin-design .also h2{font-size:44px;margin:0}
+.skin-design .also>div{display:flex;flex-direction:column;gap:6px;line-height:1.5}
+.skin-design .also strong{font-size:18px}
+.skin-design .contact{border-top:2px solid var(--ink);margin-top:88px;padding-top:32px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+.skin-design .contact>div{display:flex;flex-direction:column;gap:10px;font-size:17px}
+.skin-design .mail{font-weight:800;font-stretch:85%;font-size:clamp(28px,4vw,48px);text-decoration:none;overflow-wrap:anywhere}
 
-  /* HERO */
-  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 3rem 4rem; position: relative; overflow: hidden; }
-  .hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%); opacity: 0.3; }
-  .hero-eyebrow { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.2em; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
-  .hero-name { font-family: var(--display); font-size: clamp(3rem, 8vw, 7rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
-  .hero-name span { color: var(--accent); }
-  .hero-title { font-family: var(--display); font-size: clamp(1rem, 2.5vw, 1.4rem); font-weight: 300; color: var(--muted); margin-bottom: 2.5rem; max-width: 600px; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
-  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
-  .tag { font-family: var(--mono); font-size: 0.7rem; padding: 0.35rem 0.8rem; border: 1px solid var(--border); border-radius: 3px; color: var(--muted); letter-spacing: 0.1em; transition: all 0.2s; }
-  .tag:hover { border-color: var(--accent); color: var(--accent); }
-  .tag.highlight { border-color: var(--accent2); color: var(--accent2); }
-  .hero-glyph { position: absolute; right: 5%; top: 50%; transform: translateY(-50%); font-family: var(--mono); font-size: clamp(8rem, 18vw, 18rem); color: var(--surface2); letter-spacing: -0.1em; pointer-events: none; user-select: none; line-height: 1; opacity: 0; animation: fadeIn 1.2s 1s forwards; }
+/* ---------- Engineering: black and lime ---------- */
+.skin-eng{--bg:#0F1012;--surface:#17181B;--border:#2A2B30;--ink:#EDEAE3;--muted:#A9A69F;--body:#C9C6BF;--acc:#C8F542;--fill:#C8F542;--fillInk:#0F1012;
+background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',sans-serif}
+[data-theme=light] .skin-eng{--bg:#F4F5F0;--surface:#FFFFFF;--border:#D9DCD2;--ink:#101210;--muted:#555A50;--body:#33372F;--acc:#4A7300;--fillInk:#101210}
+.skin-eng .code{font-family:'Martian Mono',monospace;font-size:13px;font-weight:500;line-height:1.7}
+.skin-eng .acc{color:var(--acc)}
+.skin-eng .muted{color:var(--muted)}
+.skin-eng .top{padding:24px 0}
+.skin-eng .brand{font-weight:800;font-size:21px;letter-spacing:-.02em}
+.skin-eng .theme{gap:4px}
+.skin-eng .theme button{font-family:'Martian Mono',monospace;font-size:11px;border-radius:6px;color:var(--muted)}
+.skin-eng .theme button[aria-pressed=true]{background:var(--fill);color:var(--fillInk)}
+.skin-eng .focus{gap:8px;padding-top:16px}
+.skin-eng .focus button{font-size:15px;font-weight:600;border:1px solid var(--border);border-radius:999px;padding:10px 18px;background:transparent;color:var(--ink)}
+.skin-eng .focus button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.skin-eng .hero{padding:64px 0 88px;display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.skin-eng .hero-text{flex:1 1 540px;min-width:0;display:flex;flex-direction:column;gap:26px}
+.skin-eng .hero-text p{margin:0}
+.skin-eng .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--fill);margin-right:10px;vertical-align:middle}
+.skin-eng h1{margin:0;font-weight:800;font-size:clamp(52px,7vw,96px);line-height:.95;letter-spacing:-.035em}
+.skin-eng .lead{font-size:19px;line-height:1.6;color:var(--body);max-width:580px}
+.skin-eng .stack{flex:1 1 460px;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.skin-eng .block{border-top:1px solid var(--border);padding-top:40px;margin-top:88px}
+.skin-eng .hero+.block{margin-top:0}
+.skin-eng h2{margin:0 0 28px;font-weight:800;font-size:44px;letter-spacing:-.03em}
+.skin-eng .ecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px}
+.skin-eng .ecard{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.skin-eng .ecard.wide{margin-top:20px}
+.skin-eng .ecard h3{margin:0;font-size:24px;font-weight:700}
+.skin-eng .ecard p{margin:0;color:var(--body);line-height:1.6;font-size:16px}
+.skin-eng .ecard .glinks{margin-top:auto;color:var(--acc)}
+.skin-eng .cols{display:flex;flex-wrap:wrap;gap:48px}
+.skin-eng .col-main{flex:1 1 520px;min-width:0}
+.skin-eng .col-side{flex:1 1 400px;min-width:0}
+.skin-eng .col-side h2{font-size:32px;margin:0 0 12px}
+.skin-eng .col-side h2+.row1{margin-top:0}
+.skin-eng .col-side .row1:last-of-type{margin-bottom:32px}
+.skin-eng .row{display:flex;flex-wrap:wrap;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)}
+.skin-eng .row>.code{flex:0 0 130px}
+.skin-eng .row>div{flex:1 1 260px;display:flex;flex-direction:column;gap:4px}
+.skin-eng .row strong,.skin-eng .row1 strong{font-size:17px}
+.skin-eng .row span:not(.code),.skin-eng .row1 span{color:var(--body);line-height:1.5}
+.skin-eng .row1{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid var(--border)}
+.skin-eng .row1 span{color:var(--muted);font-size:14.5px}
+.skin-eng .contact{border-top:1px solid var(--border);margin-top:88px;padding-top:40px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+.skin-eng .contact>div{display:flex;flex-direction:column;gap:10px;color:var(--body)}
+.skin-eng .mail{text-decoration:none;font-weight:800;font-size:clamp(30px,4.5vw,60px);letter-spacing:-.03em;color:var(--ink);overflow-wrap:anywhere}
 
-  /* SECTIONS */
-  section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
-  .section-label { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.25em; margin-bottom: 0.8rem; }
-  .section-title { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 3rem; line-height: 1.1; }
-  .divider { width: 100%; height: 1px; background: var(--border); }
+/* ---------- Project Management: liquid glass ---------- */
+.skin-pm{--base:#07090C;--veil:rgba(7,9,12,.62);--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.16);--shine:rgba(255,255,255,.22);--shadow:rgba(0,0,0,.45);--tile:rgba(255,255,255,.08);--ink:#F3F5F8;--muted:#B9C2CF;--line:rgba(243,245,248,.16);--btn:#F3F5F8;--btnInk:#07090C;--blob:.7;
+position:relative;overflow:hidden;background:var(--base);color:var(--ink);font-family:'Inter Tight',sans-serif}
+[data-theme=light] .skin-pm{--base:#E6ECF2;--veil:rgba(242,246,250,.45);--glass:rgba(255,255,255,.34);--edge:rgba(255,255,255,.65);--shine:rgba(255,255,255,.9);--shadow:rgba(20,30,50,.14);--tile:rgba(255,255,255,.5);--ink:#0B0C0E;--muted:#2F3947;--line:rgba(11,12,14,.16);--btn:#0B0C0E;--btnInk:#FFFFFF;--blob:.85}
+.skin-pm .blobs{position:absolute;inset:0;pointer-events:none}
+.skin-pm .blobs img{position:absolute;object-fit:cover;filter:blur(90px) saturate(1.8);opacity:var(--blob)}
+.skin-pm .blobs img:first-child{top:-5%;left:-12%;width:70%;height:45%}
+.skin-pm .blobs img:nth-child(2){bottom:-8%;right:-15%;width:70%;height:50%}
+.skin-pm .veil{position:absolute;inset:0;background:var(--veil)}
+.skin-pm .wrap{position:relative;max-width:1320px;padding:24px 48px 120px}
+.skin-pm .gl{background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--shine),0 16px 44px var(--shadow);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%)}
+.skin-pm .lbl{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.skin-pm .top{border-radius:22px;padding:12px 14px 12px 24px}
+.skin-pm .top strong{font-size:18px}
+.skin-pm .theme{gap:2px;padding:3px;border-radius:999px;background:var(--tile)}
+.skin-pm .theme button{border-radius:999px;font-weight:600;padding:8px 14px}
+.skin-pm .theme button[aria-pressed=true]{background:var(--btn);color:var(--btnInk)}
+.skin-pm .focus{align-self:flex-start;gap:4px;padding:5px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--shine);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%)}
+.skin-pm .focus button{border:0;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:600;background:transparent;color:var(--ink)}
+.skin-pm .focus button[aria-pressed=true]{background:var(--btn);color:var(--btnInk)}
+.skin-pm .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:88px 0 72px}
+.skin-pm .hero-text{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:26px}
+.skin-pm h1{margin:0;font-size:clamp(56px,7.5vw,108px);line-height:.9;font-weight:800;letter-spacing:-.05em}
+.skin-pm .lead{margin:0;font-size:24px;color:var(--muted)}
+.skin-pm .lead strong{color:var(--ink)}
+.skin-pm .tiles{flex:1 1 420px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.skin-pm .tile{border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:8px;line-height:1.45}
+.skin-pm .tile.span2{grid-column:span 2}
+.skin-pm .tile .big{font-size:21px;line-height:1.3}
+.skin-pm .tile h3{margin:0;font-size:24px;letter-spacing:-.02em}
+.skin-pm .tile p{margin:0;font-size:16px;line-height:1.5}
+.skin-pm .tile>a,.skin-pm .tile .glinks{margin-top:6px;font-weight:600}
+.skin-pm .vw{border-radius:32px;padding:44px;display:flex;flex-wrap:wrap;gap:40px}
+.skin-pm .vw>div{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.skin-pm .vw h2{margin:0;font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.skin-pm .vw strong{font-size:18px}
+.skin-pm .vw ul{flex:2 1 480px;min-width:0;margin:0;padding:0;list-style:none}
+.skin-pm .vw li{padding:12px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.45}
+.skin-pm .vw li:last-child{border-bottom:0}
+.skin-pm .pmgrid{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.skin-pm .pmgrid .tile{border-radius:28px;padding:30px}
+.skin-pm .chip{background:var(--tile);border-radius:999px;padding:8px 14px;font-weight:600}
+.skin-pm .contact{padding-top:140px;display:flex;flex-direction:column;gap:24px}
+.skin-pm .mail{text-decoration:none;font-size:clamp(36px,6.5vw,92px);font-weight:800;letter-spacing:-.05em;line-height:.95;overflow-wrap:anywhere}
+.skin-pm .cline{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;font-size:18px;border-top:1px solid var(--line);padding-top:22px}
+@media (max-width:640px){.skin-pm .wrap{padding:16px 16px 80px}.skin-pm .tiles{grid-template-columns:1fr}.skin-pm .tile.span2{grid-column:auto}.skin-design .facts{grid-template-columns:1fr}.skin-design .facts dt{border-bottom:0;padding-bottom:0}}
+.pair{display:inline-flex;gap:1.6em;flex-wrap:wrap}
+.lang{display:flex}
+.lang button{border:0;background:transparent;color:inherit;padding:8px 10px;min-height:36px;font-size:13px}
+.skin-design .lang{border:1.5px solid var(--ink)}
+.skin-design .lang button{font-weight:600;letter-spacing:.06em}
+.skin-design .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.skin-eng .lang{gap:4px}
+.skin-eng .lang button{font-family:'Martian Mono',monospace;font-size:11px;border-radius:6px;color:var(--muted)}
+.skin-eng .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.skin-pm .lang{gap:2px;padding:3px;border-radius:999px;background:var(--tile)}
+.skin-pm .lang button{border-radius:999px;font-weight:600;padding:8px 12px}
+.skin-pm .lang button[aria-pressed=true]{background:var(--btn);color:var(--btnInk)}
+.skin-eng .col-side h2.gap{margin-top:64px}
+.skin-eng .col-side .row1:last-of-type{margin-bottom:0}
+.skin-pm .vw.prod{margin-top:24px}
+.skin-pm .vw>.prodlist{display:grid;flex:2 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.skin-pm .prodlist>div{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.skin-pm .prodlist h3{margin:0;font-size:24px;letter-spacing:-.02em}
+.skin-pm .prodlist p{margin:0;font-size:16px;line-height:1.5}
+.skin-pm .prodlist .glinks{margin-top:auto}
+.skin-design .stamp{max-width:200px;line-height:1.05;text-align:center}
+.skin-eng .ecards.hw{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.skin-pm .wrap>.focus{margin-top:8px;width:fit-content}
+.skin-pm .hero{padding-top:56px}
+.skin-pm .method{margin:6px 0 0;font-size:16px;line-height:1.55;color:var(--muted)}
+.skin-pm .vw>.prodlist{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.skin-pm .vw>.prodlist{grid-template-columns:1fr}}
+.skin-pm .pmgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 
-  /* EXP */
-  .exp-item { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
-  .exp-item.visible { opacity: 1; transform: none; }
-  .exp-meta { display: flex; flex-direction: column; gap: 0.4rem; }
-  .exp-date { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; }
-  .exp-company { font-family: var(--display); font-weight: 600; font-size: 1rem; }
-  .exp-location { font-size: 0.8rem; color: var(--muted); }
-  .exp-role { font-family: var(--mono); font-size: 0.75rem; color: var(--accent2); letter-spacing: 0.05em; margin-bottom: 1rem; }
-  .exp-tasks { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
-  .exp-tasks li { font-size: 0.88rem; color: var(--muted); padding-left: 1.2rem; position: relative; }
-  .exp-tasks li::before { content: '›'; position: absolute; left: 0; color: var(--accent); }
-
-  /* SKILLS */
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
-  .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s, border-color 0.2s; }
-  .skill-card.visible { opacity: 1; transform: none; }
-  .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .skill-card-label { font-family: var(--mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.2em; margin-bottom: 0.8rem; }
-  .skill-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .skill-pill { font-size: 0.78rem; padding: 0.2rem 0.6rem; border-radius: 3px; background: var(--surface2); color: var(--text); }
-  .skill-pill.dim { color: var(--muted); }
-
-  /* EDUCATION */
-  .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; align-items: start; }
-  .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.8rem; opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s; }
-  .edu-card.visible { opacity: 1; transform: none; }
-  .edu-card.featured { border-color: var(--accent2); position: relative; }
-  .edu-card.featured::after { content: 'ACTUAL'; position: absolute; top: 1rem; right: 1rem; font-family: var(--mono); font-size: 0.58rem; color: var(--accent2); letter-spacing: 0.2em; border: 1px solid var(--accent2); padding: 0.15rem 0.45rem; border-radius: 2px; }
-  .edu-inst { font-family: var(--display); font-weight: 600; font-size: 1rem; margin-bottom: 0.4rem; }
-  .edu-degree { font-size: 0.83rem; color: var(--muted); margin-bottom: 0.8rem; line-height: 1.4; }
-  .edu-period { font-family: var(--mono); font-size: 0.68rem; color: var(--accent); letter-spacing: 0.1em; }
-
-  /* LIST ITEMS */
-  .list-items { display: flex; flex-direction: column; gap: 0.8rem; }
-  .list-item { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; opacity: 0; transform: translateX(-12px); transition: opacity 0.5s, transform 0.5s; }
-  .list-item.visible { opacity: 1; transform: none; }
-  .list-item-icon { font-family: var(--mono); color: var(--accent); font-size: 0.8rem; flex-shrink: 0; margin-top: 0.1rem; }
-  .list-item strong { font-weight: 600; color: var(--text); display: block; margin-bottom: 0.15rem; }
-  .list-item span { color: var(--muted); font-size: 0.82rem; }
-
-  /* LANG */
-  .lang-grid { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-  .lang-card { flex: 1; min-width: 160px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; text-align: center; opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s; }
-  .lang-card.visible { opacity: 1; transform: none; }
-  .lang-name { font-family: var(--display); font-size: 1.4rem; font-weight: 600; margin-bottom: 0.3rem; }
-  .lang-level { font-family: var(--mono); font-size: 0.68rem; color: var(--accent); letter-spacing: 0.15em; }
-
-  /* CONTACT */
-  .contact-bar { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
-  .contact-item { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; border: 1px solid var(--border); border-radius: 4px; text-decoration: none; transition: all 0.2s; }
-  .contact-item:hover { color: var(--accent); border-color: var(--accent); }
-  .contact-item .icon { color: var(--accent); }
-
-  /* RELOCATION BADGE */
-  .relocation-note { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.68rem; color: var(--accent); letter-spacing: 0.15em; border: 1px solid rgba(200,245,66,0.3); background: rgba(200,245,66,0.04); padding: 0.45rem 0.9rem; border-radius: 4px; margin-top: 1.5rem; }
-  .relocation-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
-
-  /* PROFILE STRIP */
-  .profile-strip { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 2rem 2.5rem; margin-bottom: 4rem; font-size: 0.9rem; line-height: 1.7; color: var(--muted); border-left: 3px solid var(--accent); }
-
-  /* FOOTER */
-  footer { border-top: 1px solid var(--border); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.08em; }
-
-  /* ══════════════════════════════════════════
-     MASTER SPECIALIZATIONS TAB SECTION
-  ══════════════════════════════════════════ */
-  .master-spec-section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
-
-  .master-intro {
-    background: linear-gradient(135deg, rgba(124,106,247,0.07) 0%, rgba(200,245,66,0.03) 100%);
-    border: 1px solid rgba(124,106,247,0.35);
-    border-radius: 10px;
-    padding: 1.6rem 2rem;
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-  }
-  .master-intro-badge { font-family: var(--mono); font-size: 0.6rem; color: var(--accent2); letter-spacing: 0.2em; border: 1px solid var(--accent2); padding: 0.3rem 0.7rem; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
-  .master-intro-text { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
-  .master-intro-text strong { color: var(--text); }
-
-  /* TAB NAV */
-  .tab-nav { display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--border); }
-  .tab-nav::-webkit-scrollbar { display: none; }
-  .tab-btn { font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.1em; padding: 0.9rem 1.2rem; border: none; background: transparent; color: var(--muted); cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
-  .tab-btn:hover { color: var(--text); }
-  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
-
-  /* TAB PANELS */
-  .tab-panels { background: var(--surface); border: 1px solid var(--border); border-top: none; border-radius: 0 0 10px 10px; }
-  .tab-panel { display: none; padding: 2.5rem; animation: panelIn 0.3s ease; }
-  .tab-panel.active { display: block; }
-  @keyframes panelIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-  .panel-header { display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 1.5rem; }
-  .panel-icon { font-family: var(--mono); font-size: 1.5rem; color: var(--accent); flex-shrink: 0; line-height: 1; }
-  .panel-title { font-family: var(--display); font-size: 1.2rem; font-weight: 600; margin-bottom: 0.2rem; }
-  .panel-subtitle { font-family: var(--mono); font-size: 0.6rem; color: var(--accent2); letter-spacing: 0.12em; }
-  .panel-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
-
-  .comp-label { font-family: var(--mono); font-size: 0.6rem; color: var(--accent); letter-spacing: 0.2em; margin-bottom: 0.7rem; }
-  .comp-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.8rem; }
-  .comp-tag { font-family: var(--mono); font-size: 0.67rem; padding: 0.28rem 0.7rem; border-radius: 3px; border: 1px solid var(--border); color: var(--muted); letter-spacing: 0.04em; transition: all 0.2s; }
-  .comp-tag:hover { border-color: var(--accent); color: var(--accent); }
-  .comp-tag.tool { border-color: rgba(124,106,247,0.4); color: var(--accent2); }
-
-  /* IMAGE SLOTS */
-  .img-upload-zone { border: 1px dashed rgba(255,255,255,0.07); border-radius: 8px; padding: 1.5rem; }
-  .img-upload-label { font-family: var(--mono); font-size: 0.6rem; color: var(--muted); letter-spacing: 0.15em; display: block; margin-bottom: 0.9rem; }
-  .img-placeholder-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
-  .img-placeholder { aspect-ratio: 16/9; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; cursor: pointer; transition: border-color 0.2s; font-family: var(--mono); font-size: 0.58rem; color: var(--muted); letter-spacing: 0.1em; position: relative; overflow: hidden; }
-  .img-placeholder:hover { border-color: var(--accent); color: var(--accent); }
-  .img-placeholder input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .img-placeholder img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; border-radius: 5px; display: none; }
-  .img-placeholder.has-image .ph-icon, .img-placeholder.has-image .ph-text { display: none; }
-  .img-placeholder.has-image img { display: block; }
-  .ph-icon { font-size: 1rem; }
-
-  /* DOC CARDS */
-  .doc-cards-label { font-family: var(--mono); font-size: 0.6rem; color: var(--accent); letter-spacing: 0.2em; margin: 1.8rem 0 0.9rem; }
-  .doc-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .doc-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
-  .doc-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .doc-card-preview { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--border); background: var(--surface); }
-  .doc-card-body { padding: 0.85rem; }
-  .doc-card-type { font-family: var(--mono); font-size: 0.58rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 0.3rem; }
-  .doc-card-title { font-family: var(--display); font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; line-height: 1.3; }
-  .doc-card-sub { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.75rem; line-height: 1.4; }
-  .doc-card-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em; color: var(--accent); border: 1px solid rgba(200,245,66,0.3); border-radius: 3px; padding: 0.3rem 0.7rem; text-decoration: none; transition: all 0.2s; }
-  .doc-card-btn:hover { background: rgba(200,245,66,0.08); border-color: var(--accent); }
-  .doc-card-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  @media (max-width: 768px) { .doc-cards { grid-template-columns: 1fr; } }
-
-  /* GAME CARDS */
-  .game-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
-  .game-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s, border-color 0.2s; }
-  .game-card.visible { opacity: 1; transform: none; }
-  .game-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .game-card-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-bottom: 1px solid var(--border); background: var(--surface2); }
-  .game-card-body { padding: 1.2rem; }
-  .game-card-tag { font-family: var(--mono); font-size: 0.6rem; color: var(--accent); letter-spacing: 0.18em; margin-bottom: 0.4rem; }
-  .game-card-title { font-family: var(--display); font-weight: 600; font-size: 1rem; color: var(--text); margin-bottom: 0.3rem; }
-  .game-card-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin-bottom: 0.9rem; }
-  .game-card-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em; color: var(--accent); border: 1px solid rgba(200,245,66,0.3); border-radius: 3px; padding: 0.3rem 0.75rem; text-decoration: none; transition: all 0.2s; }
-  .game-card-link:hover { background: rgba(200,245,66,0.08); border-color: var(--accent); }
-  .game-card-badge { display: inline-block; font-family: var(--mono); font-size: 0.55rem; color: var(--accent2); letter-spacing: 0.15em; border: 1px solid var(--accent2); padding: 0.1rem 0.4rem; border-radius: 2px; margin-left: 0.5rem; vertical-align: middle; }
-
-  /* ANIMATIONS */
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  .blink { animation: blink 1.2s step-end infinite; }
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .hero { padding: 7rem 1.5rem 3rem; }
-    section, .master-spec-section { padding: 4rem 1.5rem; }
-    .exp-item { grid-template-columns: 1fr; gap: 0.8rem; }
-    .hero-glyph { display: none; }
-    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-    .tab-panel { padding: 1.5rem; }
-    .img-placeholder-grid { grid-template-columns: repeat(2, 1fr); }
-    .master-intro { flex-direction: column; gap: 0.8rem; }
-  }
 </style>
 </head>
-<body>
+<body data-theme="dark">
 
-<!-- NAV -->
-<nav>
-  <span class="nav-logo">ACR<span class="blink">_</span></span>
-  <div class="lang-toggle">
-    <button class="lang-btn active" onclick="setLang('en')">EN</button>
-    <button class="lang-btn" onclick="setLang('es')">ES</button>
-    <button class="lang-btn" onclick="setLang('de')">DE</button>
-  </div>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-grid-bg"></div>
-  <p class="hero-eyebrow"
-     data-en="// Game Designer & Developer · Electronic Engineer · Associate Project Manager"
-     data-es="// Game Designer & Developer · Ingeniero Electrónico · Associate Project Manager"
-     data-de="// Game Designer & Developer · Elektroingenieur · Associate Project Manager">// Game Designer & Developer · Electronic Engineer · Associate Project Manager</p>
-  <h1 class="hero-name">Axel<br><span>Castorena</span><br>Rivera</h1>
-  <p class="hero-title"
-     data-en="Cyber-physical systems specialist. Robotics & AI project management. Game design & development."
-     data-es="Especialista en sistemas ciberfísicos. Gestión de proyectos de robótica e IA. Diseño y desarrollo de videojuegos."
-     data-de="Spezialist für cyber-physische Systeme. Projektmanagement für Robotik & KI. Spieledesign & -entwicklung.">Cyber-physical systems specialist. Robotics & AI project management. Game design & development.</p>
-  <div class="hero-tags">
-    <span class="tag highlight" data-en="Game Design" data-es="Diseño de Juegos" data-de="Spieledesign">Game Design</span>
-    <span class="tag highlight" data-en="Game Development" data-es="Desarrollo de Juegos" data-de="Spielentwicklung">Game Development</span>
-    <span class="tag">Unity · Unreal</span>
-    <span class="tag">Blueprints</span>
-    <span class="tag">C / C++ / C#</span>
-    <span class="tag">Python</span>
-    <span class="tag">Robotics</span>
-    <span class="tag highlight" data-en="Project Management" data-es="Gestión de Proyectos" data-de="Projektmanagement">Project Management</span>
-  </div>
-  <div class="hero-glyph">&lt;/&gt;</div>
+<main class="skin skin-design" data-skin="design">
+<div class="wrap">
+<header class="top"><span class="lbl">Personnel file</span><nav aria-label="Links"><a href="https://github.com/axelcrivera" target="_blank" rel="noopener">GitHub</a><a href="https://axel-castorena-rivera.itch.io/" target="_blank" rel="noopener">itch.io</a><a href="https://www.linkedin.com/in/axel-castorena-rivera/" target="_blank" rel="noopener">LinkedIn</a><div class="lang" role="group" aria-label="Language"><button type="button" data-lang-set="en" lang="en">EN</button><button type="button" data-lang-set="es" lang="es">ES</button><button type="button" data-lang-set="de" lang="de">DE</button></div><div class="theme" role="group" aria-label="Color theme"><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div></nav></header>
+<div class="focus" role="group" aria-label="Portfolio focus"><button type="button" data-focus="design">Game Design</button><button type="button" data-focus="engineering">Engineering</button><button type="button" data-focus="pm">Project Management</button></div>
+<section class="hero">
+<div class="hero-text">
+<p class="lbl red">Game Designer &amp; Developer</p>
+<h1>Axel Castorena Rivera</h1>
+<p class="lead">Game Designer with hands-on expertise across the full development pipeline, from design documentation and level design to engine implementation, UX/UI and gameplay prototyping.</p>
+<dl class="facts">
+<dt>Currently</dt><dd>Master's in Video Game Design &amp; Development, Universidad Europea de Madrid (2025-2026)</dd>
+<dt>Based in</dt><dd>Puebla, México. <strong>Open to relocation worldwide</strong></dd>
+<dt>Languages</dt><dd>Spanish (native), English (C1, TOEFL ITP), German (B2, IIK)</dd>
+</dl>
 </div>
-
-<div class="divider"></div>
-
-<!-- ABOUT -->
-<section>
-  <p class="section-label" data-en="01 // PROFILE" data-es="01 // PERFIL" data-de="01 // PROFIL">01 // PROFILE</p>
-  <h2 class="section-title" data-en="About Me" data-es="Sobre Mí" data-de="Über Mich">About Me</h2>
-  <div class="profile-strip"
-     data-en="Game Designer and Electronic Engineer with a passion for building compelling interactive experiences. Pursuing a Master's in Video Game Design & Development at Universidad Europea de Madrid, with hands-on expertise across the full game development pipeline — from design documentation and level design to engine implementation, UX/UI, and gameplay prototyping. Internationally experienced through a Volkswagen AG internship in Germany (robotics & AI project management) and the KOSPIE–DAAD exchange program at TH Köln. Open to relocation."
-     data-es="Game Designer e Ingeniero Electrónico con pasión por crear experiencias interactivas memorables. Cursando un Máster en Diseño y Desarrollo de Videojuegos en la Universidad Europea de Madrid, con experiencia práctica en todo el pipeline de desarrollo — desde la documentación de diseño y el diseño de niveles hasta la implementación en motores, UX/UI y prototipado de gameplay. Experiencia internacional en Volkswagen AG, Alemania, y el programa de intercambio KOSPIE–DAAD en TH Köln. Disponible para reubicación."
-     data-de="Game Designer und Elektroingenieur mit Leidenschaft für fesselnde interaktive Erlebnisse. Masterstudium an der Universidad Europea de Madrid, mit praktischer Erfahrung entlang der gesamten Spielentwicklungs-Pipeline. International erfahren durch ein Praktikum bei Volkswagen AG und das KOSPIE–DAAD-Austauschprogramm. Offen für Umzug.">
-    Game Designer and Electronic Engineer with a passion for building compelling interactive experiences. Pursuing a Master's in Video Game Design & Development at Universidad Europea de Madrid, with hands-on expertise across the full game development pipeline — from design documentation and level design to engine implementation, UX/UI, and gameplay prototyping. Internationally experienced through a Volkswagen AG internship in Germany (robotics & AI project management) and the KOSPIE–DAAD exchange program at TH Köln. Open to relocation.
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- EXPERIENCE -->
-<section>
-  <p class="section-label" data-en="02 // EXPERIENCE" data-es="02 // EXPERIENCIA" data-de="02 // ERFAHRUNG">02 // EXPERIENCE</p>
-  <h2 class="section-title" data-en="Work History" data-es="Historial Laboral" data-de="Berufserfahrung">Work History</h2>
-
-  <div class="exp-item scroll-reveal">
-    <div class="exp-meta">
-      <span class="exp-date">JUN 2024 — DIC 2024</span>
-      <span class="exp-company">Volkswagen AG</span>
-      <span class="exp-location">Wolfsburg, Germany</span>
-    </div>
-    <div>
-      <p class="exp-role"
-         data-en="INTERN — PROJECT MANAGEMENT / ROBOTICS & AI"
-         data-es="PRACTICANTE — GESTIÓN DE PROYECTOS / ROBÓTICA & IA"
-         data-de="PRAKTIKANT — PROJEKTMANAGEMENT / ROBOTIK & KI">INTERN — PROJECT MANAGEMENT / ROBOTICS & AI</p>
-      <ul class="exp-tasks">
-        <li data-en="Supporting the project team in robotics and AI initiatives" data-es="Apoyo al equipo de proyecto en iniciativas de robótica e IA" data-de="Unterstützung des Projektteams bei Robotik- und KI-Initiativen">Supporting the project team in robotics and AI initiatives</li>
-        <li data-en="Digitization of content for stakeholder distribution" data-es="Digitalización de contenido para distribución a interesados" data-de="Digitalisierung von Inhalten für Stakeholder">Digitization of content for stakeholder distribution</li>
-        <li data-en="Contact with suppliers and project partners" data-es="Contacto con proveedores y socios del proyecto" data-de="Kontakt zu Lieferanten und Projektpartnern">Contact with suppliers and project partners</li>
-        <li data-en="Monitoring and controlling project progress and financials" data-es="Monitoreo y control del avance de proyectos y finanzas" data-de="Überwachung von Projektfortschritt und Finanzen">Monitoring and controlling project progress and financials</li>
-        <li data-en="Pre- and post-meeting presentations and documentation" data-es="Presentaciones y documentación pre y post reuniones" data-de="Präsentationen und Dokumentation vor und nach Meetings">Pre- and post-meeting presentations and documentation</li>
-        <li data-en="Workshop organization and scheduling" data-es="Organización y programación de talleres" data-de="Organisation und Planung von Workshops">Workshop organization and scheduling</li>
-        <li data-en="Project risk identification, qualification, and management" data-es="Identificación, calificación y gestión de riesgos de proyecto" data-de="Identifikation und Management von Projektrisiken">Project risk identification, qualification, and management</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="exp-item scroll-reveal">
-    <div class="exp-meta">
-      <span class="exp-date">JUN 2019 — AUG 2019</span>
-      <span class="exp-company">Kingsley Pines Camp</span>
-      <span class="exp-location">Maine, USA</span>
-    </div>
-    <div>
-      <p class="exp-role"
-         data-en="SEASONAL — HOUSEKEEPING & MAINTENANCE"
-         data-es="TEMPORAL — LIMPIEZA Y MANTENIMIENTO"
-         data-de="SAISONAL — HAUSMEISTER & WARTUNG">SEASONAL — HOUSEKEEPING & MAINTENANCE</p>
-      <ul class="exp-tasks">
-        <li data-en="Seasonal position: housekeeping and maintenance assistant" data-es="Posición temporal: asistente de limpieza y mantenimiento" data-de="Saisonale Stelle: Hausmeister und Wartungsassistent">Seasonal position: housekeeping and maintenance assistant</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- SKILLS -->
-<section>
-  <p class="section-label" data-en="03 // SKILLS" data-es="03 // HABILIDADES" data-de="03 // FÄHIGKEITEN">03 // SKILLS</p>
-  <h2 class="section-title" data-en="Technical Stack" data-es="Stack Técnico" data-de="Technischer Stack">Technical Stack</h2>
-  <div class="skills-grid">
-    <div class="skill-card scroll-reveal">
-      <p class="skill-card-label" data-en="GAME ENGINES" data-es="MOTORES DE JUEGO" data-de="GAME ENGINES">GAME ENGINES</p>
-      <div class="skill-items">
-        <span class="skill-pill">Unity</span>
-        <span class="skill-pill">Unreal Engine</span>
-        <span class="skill-pill">Blueprints</span>
-        <span class="skill-pill">URP</span>
-      </div>
-    </div>
-    <div class="skill-card scroll-reveal">
-      <p class="skill-card-label" data-en="DESIGN TOOLS" data-es="HERRAMIENTAS DE DISEÑO" data-de="DESIGNWERKZEUGE">DESIGN TOOLS</p>
-      <div class="skill-items">
-        <span class="skill-pill">Figma</span>
-        <span class="skill-pill">Moodboards</span>
-        <span class="skill-pill dim">Beat Charts</span>
-      </div>
-    </div>
-    <div class="skill-card scroll-reveal">
-      <p class="skill-card-label" data-en="PROGRAMMING" data-es="PROGRAMACIÓN" data-de="PROGRAMMIERUNG">PROGRAMMING</p>
-      <div class="skill-items">
-        <span class="skill-pill">C</span>
-        <span class="skill-pill">C++</span>
-        <span class="skill-pill">C#</span>
-        <span class="skill-pill">Python</span>
-        <span class="skill-pill">PLC</span>
-        <span class="skill-pill">HTML</span>
-        <span class="skill-pill dim">VHDL</span>
-      </div>
-    </div>
-    <div class="skill-card scroll-reveal">
-      <p class="skill-card-label" data-en="VERSION CONTROL & PROJECT MANAGEMENT" data-es="CONTROL DE VERSIONES & GESTIÓN DE PROYECTOS" data-de="VERSIONSKONTROLLE & PROJEKTMANAGEMENT">VERSION CONTROL & PROJECT MANAGEMENT</p>
-      <div class="skill-items">
-        <span class="skill-pill">Git</span>
-        <span class="skill-pill">GitHub</span>
-        <span class="skill-pill">GitLab</span>
-        <span class="skill-pill">Sourcetree</span>
-        <span class="skill-pill">Trello</span>
-        <span class="skill-pill dim">Git LFS</span>
-      </div>
-    </div>
-    <div class="skill-card scroll-reveal">
-      <p class="skill-card-label" data-en="ROBOTICS SOFTWARE" data-es="SOFTWARE DE ROBÓTICA" data-de="ROBOTIK-SOFTWARE">ROBOTICS SOFTWARE</p>
-      <div class="skill-items">
-        <span class="skill-pill">Artiminds RPS</span>
-        <span class="skill-pill">e-Series</span>
-        <span class="skill-pill">CB3</span>
-        <span class="skill-pill">Arduino</span>
-        <span class="skill-pill">LabView</span>
-        <span class="skill-pill dim">Proteus</span>
-      </div>
-    </div>
-    <div class="skill-card scroll-reveal">
-      <p class="skill-card-label" data-en="SOFT SKILLS" data-es="HABILIDADES BLANDAS" data-de="SOZIALE KOMPETENZEN">SOFT SKILLS</p>
-      <div class="skill-items">
-        <span class="skill-pill" data-en="Adaptability" data-es="Adaptabilidad" data-de="Anpassungsfähigkeit">Adaptability</span>
-        <span class="skill-pill" data-en="Teamwork" data-es="Trabajo en equipo" data-de="Teamarbeit">Teamwork</span>
-        <span class="skill-pill" data-en="Leadership" data-es="Liderazgo" data-de="Führung">Leadership</span>
-        <span class="skill-pill" data-en="Project Management" data-es="Gestión de Proyectos" data-de="Projektmanagement">Project Management</span>
-        <span class="skill-pill" data-en="Accountability" data-es="Responsabilidad" data-de="Verantwortungsbewusstsein">Accountability</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- EDUCATION -->
-<section>
-  <p class="section-label" data-en="04 // EDUCATION" data-es="04 // EDUCACIÓN" data-de="04 // AUSBILDUNG">04 // EDUCATION</p>
-  <h2 class="section-title" data-en="Academic Background" data-es="Formación Académica" data-de="Akademischer Hintergrund">Academic Background</h2>
-  <div class="edu-grid">
-
-    <div class="edu-card featured scroll-reveal">
-      <p class="edu-inst">Universidad Europea de Madrid</p>
-      <p class="edu-degree"
-         data-en="Master's — Video Game Design & Development"
-         data-es="Máster — Diseño y Desarrollo de Videojuegos"
-         data-de="Master — Videospieldesign & -entwicklung">Master's — Video Game Design & Development</p>
-      <p class="edu-period">2025 — 2026 · Madrid, España</p>
-    </div>
-
-    <div class="edu-card scroll-reveal">
-      <p class="edu-inst">Technische Hochschule Köln</p>
-      <p class="edu-degree"
-         data-en="Exchange Program — Electronic Engineering / Cyber-Physical Systems"
-         data-es="Programa de Intercambio — Ingeniería Electrónica / Sistemas Ciberfísicos"
-         data-de="Austauschprogramm — Elektrotechnik / Cyber-Physische Systeme">Exchange Program — Electronic Engineering / Cyber-Physical Systems</p>
-      <p class="edu-period">2023 — 2024 · Cologne, Germany</p>
-    </div>
-
-    <div class="edu-card scroll-reveal">
-      <p class="edu-inst">Instituto Tecnológico de Puebla</p>
-      <p class="edu-degree"
-         data-en="Electronic Engineering — Specialty: Cyber-Physical Systems"
-         data-es="Ingeniería Electrónica — Especialidad: Sistemas Ciberfísicos"
-         data-de="Elektrotechnik — Spezialisierung: Cyber-Physische Systeme">Electronic Engineering — Specialty: Cyber-Physical Systems</p>
-      <p class="edu-period">2018 — 2024 · Puebla, México</p>
-    </div>
-
-    <div class="edu-card scroll-reveal">
-      <p class="edu-inst">C.E. Niños Héroes de Chapultepec</p>
-      <p class="edu-degree"
-         data-en="High School — Exact Sciences"
-         data-es="Preparatoria — Ciencias Exactas"
-         data-de="Gymnasium — Exakte Wissenschaften">High School — Exact Sciences</p>
-      <p class="edu-period">2015 — 2018 · Puebla, México</p>
-    </div>
-
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- MASTER SPECIALIZATIONS -->
-<div class="master-spec-section">
-  <p class="section-label" data-en="05 // MASTER'S SPECIALIZATIONS" data-es="05 // ESPECIALIZACIONES DEL MÁSTER" data-de="05 // MASTER-SPEZIALISIERUNGEN">05 // MASTER'S SPECIALIZATIONS</p>
-  <h2 class="section-title" data-en="Game Design Expertise" data-es="Experiencia en Diseño de Videojuegos" data-de="Spieledesign-Expertise">Game Design Expertise</h2>
-
-  <div class="master-intro">
-    <span class="master-intro-badge">UE MADRID · 2025–2026</span>
-    <p class="master-intro-text"
-       data-en="Developed throughout the <strong>Master's in Video Game Design & Development</strong> at Universidad Europea de Madrid. Each area represents hands-on, project-based expertise applied to real game productions."
-       data-es="Desarrolladas a lo largo del <strong>Máster en Diseño y Desarrollo de Videojuegos</strong> de la Universidad Europea de Madrid. Cada área representa experiencia práctica basada en proyectos reales."
-       data-de="Im Rahmen des <strong>Masterstudiums</strong> an der Universidad Europea de Madrid entwickelt. Jeder Bereich steht für projektbasierte Expertise in realen Spielproduktionen.">Developed throughout the <strong>Master's in Video Game Design & Development</strong> at Universidad Europea de Madrid. Each area represents hands-on, project-based expertise applied to real game productions.</p>
-  </div>
-
-  <div class="tab-nav">
-    <button class="tab-btn active" onclick="switchTab('theory', event)" data-en="Design Theory" data-es="Teoría de Diseño" data-de="Designtheorie">Design Theory</button>
-    <button class="tab-btn" onclick="switchTab('engines', event)" data-en="Engines & Tools" data-es="Motores & Herramientas" data-de="Engines & Tools">Engines & Tools</button>
-    <button class="tab-btn" onclick="switchTab('levels', event)" data-en="Level Design" data-es="Diseño de Niveles" data-de="Level Design">Level Design</button>
-    <button class="tab-btn" onclick="switchTab('ux', event)" data-en="UX & Interfaces" data-es="UX e Interfaces" data-de="UX & Interfaces">UX & Interfaces</button>
-    <button class="tab-btn" onclick="switchTab('f2p', event)" data-en="F2P & Mobile" data-es="F2P & Móvil" data-de="F2P & Mobil">F2P & Mobile</button>
-    <button class="tab-btn" onclick="switchTab('gameplay', event)" data-en="Gameplay & Proto" data-es="Gameplay & Proto" data-de="Gameplay & Proto">Gameplay & Proto</button>
-  </div>
-
-  <div class="tab-panels">
-
-    <!-- THEORY -->
-    <div class="tab-panel active" id="panel-theory">
-      <div class="panel-header">
-        <div class="panel-icon">[§]</div>
-        <div>
-          <p class="panel-title" data-en="Design Theory" data-es="Teoría del Diseño" data-de="Designtheorie">Design Theory</p>
-          <p class="panel-subtitle">DOCUMENTATION · METHODOLOGY · COMMUNICATION</p>
-        </div>
-      </div>
-      <p class="panel-desc"
-         data-en="Mastery of the complete game design documentation pipeline — from the high-concept One Pager to the comprehensive Game Design Document. The One Pager captures the essence of the concept with clarity and focus; the Ten Pager structures the creative vision and core mechanics in detail; full GDDs cover systems, economy, progression, and tone; and Level Design Documents map every spatial and interaction blueprint. Flow diagrams are used to chart system logic, player decision trees, and state transitions. Every deliverable is built to communicate vision effectively to teams, stakeholders, and production pipelines."
-         data-es="Dominio del pipeline completo de documentación de diseño de videojuegos — desde el One Pager de alto concepto hasta el GDD integral. El One Pager captura la esencia del concepto con claridad; el Ten Pager estructura la visión creativa y las mecánicas centrales en detalle; los GDDs cubren sistemas, economía, progresión y tono; y los LDDs mapean los planos espaciales e interactivos. Los diagramas de flujo articulan la lógica de sistemas, árboles de decisión del jugador y transiciones de estados."
-         data-de="Beherrschung der vollständigen Dokumentations-Pipeline — vom One Pager bis zum GDD. Der One Pager erfasst das Konzept präzise; der Ten Pager strukturiert die kreative Vision; GDDs decken Systeme, Wirtschaft, Progression und Ton ab; LDDs kartieren räumliche Blaupausen. Flussdiagramme bilden Systemlogik, Entscheidungsbäume und Zustandsübergänge ab.">Mastery of the complete game design documentation pipeline — from the high-concept One Pager to the comprehensive Game Design Document. The One Pager captures the essence of the concept with clarity and focus; the Ten Pager structures the creative vision and core mechanics in detail; full GDDs cover systems, economy, progression, and tone; and Level Design Documents map every spatial and interaction blueprint. Flow diagrams are used to chart system logic, player decision trees, and state transitions. Every deliverable is built to communicate vision effectively to teams, stakeholders, and production pipelines.</p>
-      <p class="comp-label">COMPETENCIES</p>
-      <div class="comp-tags">
-        <span class="comp-tag">One Pager</span>
-        <span class="comp-tag">Ten Pager</span>
-        <span class="comp-tag">GDD</span>
-        <span class="comp-tag">LDD</span>
-        <span class="comp-tag" data-en="Flow Diagrams" data-es="Diagramas de Flujo" data-de="Flussdiagramme">Flow Diagrams</span>
-        <span class="comp-tag" data-en="Systems Design" data-es="Diseño de Sistemas" data-de="Systemdesign">Systems Design</span>
-        <span class="comp-tag" data-en="Game Economy" data-es="Economía de Juego" data-de="Spielwirtschaft">Game Economy</span>
-        <span class="comp-tag" data-en="Progression Design" data-es="Diseño de Progresión" data-de="Progressionsdesign">Progression Design</span>
-      </div>
-
-      <p class="doc-cards-label" data-en="// PROJECT SAMPLES" data-es="// MUESTRAS DE PROYECTO" data-de="// PROJEKTBEISPIELE">// PROJECT SAMPLES</p>
-      <div class="doc-cards">
-
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/one-pager-debut.png" alt="One Pager – DEBUT">
-          <div class="doc-card-body">
-            <p class="doc-card-type">ONE PAGER</p>
-            <p class="doc-card-title">DEBUT</p>
-            <p class="doc-card-sub" data-en="Tower Defense / Musical · PC · Mega Games" data-es="Tower Defense / Musical · PC · Mega Games" data-de="Tower Defense / Musical · PC · Mega Games">Tower Defense / Musical · PC · Mega Games</p>
-            <a class="doc-card-btn" href="docs/one-pager-debut.pdf" target="_blank">↗ <span data-en="View document" data-es="Ver documento" data-de="Dokument öffnen">View document</span></a>
-          </div>
-        </div>
-
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/ten-pager-purrfect-reroll.png" alt="Ten Pager – Purrfect Reroll">
-          <div class="doc-card-body">
-            <p class="doc-card-type">TEN PAGER</p>
-            <p class="doc-card-title">Purrfect Reroll</p>
-            <p class="doc-card-sub" data-en="Roguelite RPG · Pixel Art · Quantum Purrticles Games" data-es="Roguelite RPG · Pixel Art · Quantum Purrticles Games" data-de="Roguelite RPG · Pixel Art · Quantum Purrticles Games">Roguelite RPG · Pixel Art · Quantum Purrticles Games</p>
-            <a class="doc-card-btn" href="docs/ten-pager-purrfect-reroll.pdf" target="_blank">↗ <span data-en="View document" data-es="Ver documento" data-de="Dokument öffnen">Ver documento</span></a>
-          </div>
-        </div>
-
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/core-loop-tft.png" alt="Core Loop Analysis – TFT">
-          <div class="doc-card-body">
-            <p class="doc-card-type" data-en="CORE LOOP ANALYSIS" data-es="ANÁLISIS DE CORE LOOP" data-de="CORE LOOP ANALYSE">CORE LOOP ANALYSIS</p>
-            <p class="doc-card-title">Teamfight Tactics</p>
-            <p class="doc-card-sub" data-en="Repleyable & Compulsion Loop · Lovell Framework" data-es="Repleyable & Compulsion Loop · Marco de Lovell" data-de="Repleyable & Compulsion Loop · Lovell-Rahmen">Repleyable & Compulsion Loop · Lovell Framework</p>
-            <a class="doc-card-btn" href="docs/core-loop-tft.pdf" target="_blank">↗ <span data-en="View document" data-es="Ver documento" data-de="Dokument öffnen">View document</span></a>
-          </div>
-        </div>
-
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/gdd-claws-and-cue-balls.png" alt="GDD – Claws & Cue Balls">
-          <div class="doc-card-body">
-            <p class="doc-card-type">GAME DESIGN DOCUMENT <span style="font-family:var(--mono);font-size:0.55rem;color:var(--accent2);border:1px solid var(--accent2);padding:0.1rem 0.4rem;border-radius:2px;margin-left:0.3rem;">TFM</span></p>
-            <p class="doc-card-title">Claws &amp; Cue Balls</p>
-            <p class="doc-card-sub" data-en="Billiards Roguelite · Unreal Engine · Master's Final Project" data-es="Roguelite de Billar · Unreal Engine · Trabajo Final de Máster" data-de="Billard Roguelite · Unreal Engine · Masterarbeit">Billiards Roguelite · Unreal Engine · Master's Final Project</p>
-            <a class="doc-card-btn" href="https://app.notion.com/p/GAME-DESING-DOCUMENT-CLAWS-CUE-BALLS-2e38a8b95aec80d99140d4b7fba8274d" target="_blank">↗ <span data-en="View GDD" data-es="Ver GDD" data-de="GDD öffnen">View GDD</span></a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ENGINES -->
-    <div class="tab-panel" id="panel-engines">
-      <div class="panel-header">
-        <div class="panel-icon">[⚙]</div>
-        <div>
-          <p class="panel-title" data-en="Engines & Dev Tools" data-es="Motores y Herramientas" data-de="Engines & Entwicklungstools">Engines & Dev Tools</p>
-          <p class="panel-subtitle">UNITY · UNREAL · VERSION CONTROL · TEAM WORKFLOW</p>
-        </div>
-      </div>
-      <p class="panel-desc"
-         data-en="Deep, production-level command of both Unity and Unreal Engine — integrating complex features, scripting gameplay systems, and managing full project pipelines. Collaborative development through GitLab, GitHub, and Sourcetree with Git LFS for heavy asset management. Project planning and task distribution via Trello. Operates effectively as both a solo developer and within multidisciplinary teams across shared repositories."
-         data-es="Dominio profundo a nivel de producción de Unity y Unreal Engine — integrando features complejas, desarrollando sistemas de gameplay y gestionando pipelines completos. Desarrollo colaborativo con GitLab, GitHub y Sourcetree, con Git LFS para assets de gran tamaño. Planificación con Trello. Efectivo como desarrollador individual y en equipos multidisciplinarios."
-         data-de="Tiefgreifende Beherrschung von Unity und Unreal Engine. Kollaborative Workflows mit GitLab, GitHub, Sourcetree und Git LFS. Projektplanung mit Trello. Effektiv als Solo-Entwickler und in multidisziplinären Teams.">Deep, production-level command of both Unity and Unreal Engine — integrating complex features, scripting gameplay systems, and managing full project pipelines. Collaborative development through GitLab, GitHub, and Sourcetree with Git LFS for heavy asset management. Project planning and task distribution via Trello. Operates effectively as both a solo developer and within multidisciplinary teams across shared repositories.</p>
-      <p class="comp-label">COMPETENCIES</p>
-      <div class="comp-tags">
-        <span class="comp-tag tool">Unity</span>
-        <span class="comp-tag tool">Unreal Engine</span>
-        <span class="comp-tag tool">GitLab</span>
-        <span class="comp-tag tool">GitHub</span>
-        <span class="comp-tag tool">Sourcetree</span>
-        <span class="comp-tag tool">Git LFS</span>
-        <span class="comp-tag tool">Trello</span>
-        <span class="comp-tag" data-en="Feature Integration" data-es="Integración de Features" data-de="Feature-Integration">Feature Integration</span>
-        <span class="comp-tag" data-en="Team Collaboration" data-es="Colaboración en Equipo" data-de="Teamzusammenarbeit">Team Collaboration</span>
-      </div>
-
-      <p class="doc-cards-label" data-en="// FEATURED PROJECT" data-es="// PROYECTO DESTACADO" data-de="// FEATURED PROJECT">// FEATURED PROJECT</p>
-      <div class="doc-cards" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/goblin-td.png" alt="Goblin TD">
-          <div class="doc-card-body">
-            <p class="doc-card-type">UNITY · TOWER DEFENSE</p>
-            <p class="doc-card-title">Goblin TD</p>
-            <p class="doc-card-sub" data-en="Built with Unity using GitHub collaboration, Git LFS, and Trello for task management." data-es="Desarrollado en Unity con colaboración en GitHub, Git LFS y Trello para gestión de tareas." data-de="Mit Unity entwickelt, GitHub-Zusammenarbeit, Git LFS und Trello.">Built with Unity using GitHub collaboration, Git LFS, and Trello for task management.</p>
-            <a class="doc-card-btn" href="https://valelizu.itch.io/goblin-td" target="_blank">↗ <span data-en="Play on itch.io" data-es="Jugar en itch.io" data-de="Auf itch.io spielen">Play on itch.io</span></a>
-          </div>
-        </div>
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/2d-platformer.png" alt="2D Platformer Prototype">
-          <div class="doc-card-body">
-            <p class="doc-card-type">UNITY · 2D PLATFORMER</p>
-            <p class="doc-card-title" data-en="2D Platformer Prototype" data-es="Prototipo 2D Platformer" data-de="2D-Platformer-Prototyp">2D Platformer Prototype</p>
-            <p class="doc-card-sub" data-en="Prototype built in Unity exploring 2D platformer mechanics and feature integration." data-es="Prototipo desarrollado en Unity explorando mecánicas de plataformas 2D e integración de features." data-de="In Unity erstellter Prototyp zur Erkundung von 2D-Platformer-Mechaniken.">Prototype built in Unity exploring 2D platformer mechanics and feature integration.</p>
-            <a class="doc-card-btn" href="docs/prototipo-2d-platformer-doc.pdf" target="_blank">↗ <span data-en="View document" data-es="Ver documento" data-de="Dokument öffnen">View document</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- LEVELS -->
-    <div class="tab-panel" id="panel-levels">
-      <div class="panel-header">
-        <div class="panel-icon">[◱]</div>
-        <div>
-          <p class="panel-title" data-en="Level Design" data-es="Diseño de Niveles" data-de="Level Design">Level Design</p>
-          <p class="panel-subtitle">2D · 3D · LAYOUT · BLOCKOUT · ATMOSPHERE</p>
-        </div>
-      </div>
-      <p class="panel-desc"
-         data-en="End-to-end level design process for both 2D and 3D environments — from initial layout sketches through engine blockouts to full atmospheric dressing. Spatial iteration using POV testing and dimensional calibration to ensure the player experience reads as intended. Moodboards to establish visual and emotional tone before production begins. Beat charts to map gameplay intensity and pacing across every location, ensuring deliberate emotional arcs through play."
-         data-es="Proceso completo de diseño de niveles para entornos 2D y 3D — desde bocetos de layout iniciales hasta maquetas en motor y vestido atmosférico final. Iteración espacial mediante pruebas de POV y calibración de dimensiones. Moodboards para el tono visual y emocional. Beat charts para mapear la intensidad del gameplay y el ritmo en cada locación."
-         data-de="End-to-End Level-Design für 2D- und 3D-Umgebungen. Räumliche Iteration mit POV-Tests. Moodboards für visuellen Ton. Beat Charts zur Kartierung von Gameplay-Intensität und Pacing.">End-to-end level design process for both 2D and 3D environments — from initial layout sketches through engine blockouts to full atmospheric dressing. Spatial iteration using POV testing and dimensional calibration to ensure the player experience reads as intended. Moodboards to establish visual and emotional tone before production begins. Beat charts to map gameplay intensity and pacing across every location, ensuring deliberate emotional arcs through play.</p>
-      <p class="comp-label">COMPETENCIES</p>
-      <div class="comp-tags">
-        <span class="comp-tag" data-en="2D Level Design" data-es="Diseño de Niveles 2D" data-de="2D Level Design">2D Level Design</span>
-        <span class="comp-tag" data-en="3D Level Design" data-es="Diseño de Niveles 3D" data-de="3D Level Design">3D Level Design</span>
-        <span class="comp-tag">Layout</span>
-        <span class="comp-tag">Blockout</span>
-        <span class="comp-tag">Moodboard</span>
-        <span class="comp-tag">Beat Chart</span>
-        <span class="comp-tag" data-en="POV Testing" data-es="Pruebas de POV" data-de="POV-Tests">POV Testing</span>
-        <span class="comp-tag" data-en="Pacing Design" data-es="Diseño de Ritmo" data-de="Pacing-Design">Pacing Design</span>
-        <span class="comp-tag" data-en="Atmosphere & Dressing" data-es="Ambientación" data-de="Atmosphäre">Atmosphere & Dressing</span>
-      </div>
-
-      <p class="doc-cards-label" data-en="// PROJECT SAMPLES" data-es="// MUESTRAS DE PROYECTO" data-de="// PROJEKTBEISPIELE">// PROJECT SAMPLES</p>
-      <div class="doc-cards">
-
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/layout-pptx.png" alt="Layout">
-          <div class="doc-card-body">
-            <p class="doc-card-type">LAYOUT</p>
-            <p class="doc-card-title" data-en="Level Layout" data-es="Layout del Nivel" data-de="Level-Layout">Level Layout</p>
-            <p class="doc-card-sub" data-en="Initial layout design and spatial planning for the level." data-es="Diseño de layout inicial y planificación espacial del nivel." data-de="Erstes Layout-Design und räumliche Planung des Levels.">Initial layout design and spatial planning for the level.</p>
-            <a class="doc-card-btn" href="docs/layout-pptx.pdf" target="_blank">↗ <span data-en="View document" data-es="Ver documento" data-de="Dokument öffnen">View document</span></a>
-          </div>
-        </div>
-
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/blockout-whitebox.png" alt="Blockout / Whitebox">
-          <div class="doc-card-body">
-            <p class="doc-card-type">BLOCKOUT · WHITEBOX</p>
-            <p class="doc-card-title">Blockout / Whitebox</p>
-            <p class="doc-card-sub" data-en="Engine blockout stage — dimensional calibration and POV testing." data-es="Etapa de maqueta en motor — calibración de dimensiones y pruebas de POV." data-de="Engine-Blockout-Phase — Dimensionskalibrierung und POV-Tests.">Engine blockout stage — dimensional calibration and POV testing.</p>
-            <a class="doc-card-btn" href="docs/blockout-whitebox.pdf" target="_blank">↗ <span data-en="View document" data-es="Ver documento" data-de="Dokument öffnen">View document</span></a>
-          </div>
-        </div>
-
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/cambios-por-feedback.png" alt="Cambios por Feedback">
-          <div class="doc-card-body">
-            <p class="doc-card-type" data-en="ITERATION · FEEDBACK" data-es="ITERACIÓN · FEEDBACK" data-de="ITERATION · FEEDBACK">ITERATION · FEEDBACK</p>
-            <p class="doc-card-title" data-en="Changes from Feedback" data-es="Cambios por Feedback" data-de="Änderungen durch Feedback">Changes from Feedback</p>
-            <p class="doc-card-sub" data-en="Level revisions based on QA sessions and playtesting feedback." data-es="Revisiones del nivel basadas en sesiones de QA y feedback de playtesting." data-de="Level-Überarbeitungen basierend auf QA-Sessions und Playtesting-Feedback.">Level revisions based on QA sessions and playtesting feedback.</p>
-            <a class="doc-card-btn" href="docs/cambios-por-feedback.pdf" target="_blank">↗ <span data-en="View document" data-es="Ver documento" data-de="Dokument öffnen">View document</span></a>
-          </div>
-        </div>
-
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/vestido-final-del-nivel.png" alt="Vestido Final del Nivel">
-          <div class="doc-card-body">
-            <p class="doc-card-type" data-en="FINAL DRESSING" data-es="VESTIDO FINAL" data-de="FINALE AUSSTATTUNG">FINAL DRESSING</p>
-            <p class="doc-card-title" data-en="Final Level Dressing" data-es="Vestido Final del Nivel" data-de="Finale Level-Ausstattung">Final Level Dressing</p>
-            <p class="doc-card-sub" data-en="Atmospheric dressing and final visual pass of the level." data-es="Vestido atmosférico y pasada visual final del nivel." data-de="Atmosphärische Ausstattung und finaler visueller Durchgang des Levels.">Atmospheric dressing and final visual pass of the level.</p>
-            <a class="doc-card-btn" href="docs/vestido-final-del-nivel.pdf" target="_blank">↗ <span data-en="View document" data-es="Ver documento" data-de="Dokument öffnen">View document</span></a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- UX -->
-    <div class="tab-panel" id="panel-ux">
-      <div class="panel-header">
-        <div class="panel-icon">[◧]</div>
-        <div>
-          <p class="panel-title" data-en="UX & Interface Design" data-es="UX e Interfaces" data-de="UX & Interface-Design">UX & Interface Design</p>
-          <p class="panel-subtitle">MENUS · HUD · FLOW · FIGMA · LEITMOTIV</p>
-        </div>
-      </div>
-      <p class="panel-desc"
-         data-en="Full-spectrum UI/UX design for games — covering every screen and interface that defines the player journey before, during, and after gameplay. Menus, HUDs, and transitions crafted with a cohesive leitmotiv: aligning audio, typography, color, and visual language to the game's identity and target audience. Screen flow prototyping in Figma, including multi-resolution design for diverse platforms. Every interface decision is driven by clarity, immersion, and the emotional tone the game demands."
-         data-es="Diseño UI/UX de espectro completo para videojuegos — cada pantalla e interfaz que define el recorrido del jugador antes, durante y después del gameplay. Menús, HUDs y transiciones con un leitmotiv cohesivo: audio, tipografía, color y lenguaje visual alineados con la identidad del juego. Prototipado de flujo de pantallas en Figma para múltiples resoluciones y plataformas."
-         data-de="Vollständiges UI/UX-Design für Spiele. Menüs, HUDs und Übergänge mit kohärentem Leitmotiv. Screen-Flow-Prototyping in Figma für verschiedene Auflösungen und Plattformen.">Full-spectrum UI/UX design for games — covering every screen and interface that defines the player journey before, during, and after gameplay. Menus, HUDs, and transitions crafted with a cohesive leitmotiv: aligning audio, typography, color, and visual language to the game's identity and target audience. Screen flow prototyping in Figma, including multi-resolution design for diverse platforms. Every interface decision is driven by clarity, immersion, and the emotional tone the game demands.</p>
-      <p class="comp-label">COMPETENCIES</p>
-      <div class="comp-tags">
-        <span class="comp-tag tool">Figma</span>
-        <span class="comp-tag">HUD Design</span>
-        <span class="comp-tag" data-en="Menu Systems" data-es="Sistemas de Menú" data-de="Menüsysteme">Menu Systems</span>
-        <span class="comp-tag" data-en="Screen Flow" data-es="Flujo de Pantallas" data-de="Screen Flow">Screen Flow</span>
-        <span class="comp-tag">Leitmotiv</span>
-        <span class="comp-tag" data-en="Multi-resolution" data-es="Multi-resolución" data-de="Multi-Auflösung">Multi-resolution</span>
-        <span class="comp-tag" data-en="Typography" data-es="Tipografía" data-de="Typografie">Typography</span>
-        <span class="comp-tag" data-en="Audio UX" data-es="UX de Audio" data-de="Audio UX">Audio UX</span>
-      </div>
-
-      <p class="doc-cards-label" data-en="// PROJECT SAMPLES" data-es="// MUESTRAS DE PROYECTO" data-de="// PROJEKTBEISPIELE">// PROJECT SAMPLES</p>
-      <div class="doc-cards">
-
-        <!-- Standards & Conventions Analysis — Word + PowerPoint -->
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/estandares-convenciones.png" alt="Estándares y Convenciones UX/UI">
-          <div class="doc-card-body">
-            <p class="doc-card-type" data-en="UX/UI ANALYSIS" data-es="ANÁLISIS UX/UI" data-de="UX/UI-ANALYSE">UX/UI ANALYSIS</p>
-            <p class="doc-card-title" data-en="Standards, Conventions & UX/UI Examples in Video Games" data-es="Análisis de Estándares, Convenciones y Ejemplos de UX/UI en Videojuegos" data-de="Standards, Konventionen & UX/UI-Beispiele in Videospielen">Standards, Conventions & UX/UI Examples in Video Games</p>
-            <p class="doc-card-sub" data-en="Two-part analysis: written report + presentation deck" data-es="Análisis en dos partes: informe escrito + presentación" data-de="Zweiteilige Analyse: schriftlicher Bericht + Präsentation">Two-part analysis: written report + presentation deck</p>
-            <div class="doc-card-btns">
-              <a class="doc-card-btn" href="docs/buscando-errores-de-diseño.pdf" target="_blank">↗ <span data-en="Report (PDF)" data-es="Informe (PDF)" data-de="Bericht (PDF)">Report (PDF)</span></a>
-              <a class="doc-card-btn" href="docs/uxui.pdf" target="_blank">↗ <span data-en="Slides (PDF)" data-es="Presentación (PDF)" data-de="Folien (PDF)">Slides (PDF)</span></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Puzzle Party UI — Video + Figma -->
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/puzzle-party-figma.png" alt="Puzzle Party UI">
-          <div class="doc-card-body">
-            <p class="doc-card-type">FIGMA · UI PROTOTYPE</p>
-            <p class="doc-card-title">Puzzle Party — UI Design</p>
-            <p class="doc-card-sub" data-en="Screen flow prototype and UI implementation for Puzzle Party. Includes Figma design and gameplay video." data-es="Prototipo de flujo de pantallas e implementación de UI para Puzzle Party. Incluye diseño en Figma y video de gameplay." data-de="Screen-Flow-Prototyp und UI-Implementierung für Puzzle Party. Beinhaltet Figma-Design und Gameplay-Video.">Screen flow prototype and UI implementation for Puzzle Party. Includes Figma design and gameplay video.</p>
-            <div class="doc-card-btns">
-              <a class="doc-card-btn" href="https://www.figma.com/design/YW3Xf9kCWxjk2Yh59z3nPF/PuzzleParty?node-id=20-874&t=XoYifAVfWuipMiQ6-0" target="_blank">↗ Figma</a>
-              <a class="doc-card-btn" href="docs/puzzle-party-ui.mp4" target="_blank">↗ <span data-en="Video" data-es="Video" data-de="Video">Video</span></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Screen Flow doc + Figma -->
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/flujo-figma.png" alt="Screen Flow">
-          <div class="doc-card-body">
-            <p class="doc-card-type" data-en="SCREEN FLOW" data-es="FLUJO DE PANTALLAS" data-de="SCREEN FLOW">SCREEN FLOW</p>
-            <p class="doc-card-title">Puzzle Party — Screen Flow</p>
-            <p class="doc-card-sub" data-en="Full screen flow documentation and Figma prototype for Puzzle Party." data-es="Documentación completa de flujo de pantallas y prototipo Figma para Puzzle Party." data-de="Vollständige Screen-Flow-Dokumentation und Figma-Prototyp für Puzzle Party.">Full screen flow documentation and Figma prototype for Puzzle Party.</p>
-            <div class="doc-card-btns">
-              <a class="doc-card-btn" href="docs/flujo-doc.pdf" target="_blank">↗ <span data-en="View document" data-es="Ver documento" data-de="Dokument öffnen">View document</span></a>
-              <a class="doc-card-btn" href="https://www.figma.com/design/YW3Xf9kCWxjk2Yh59z3nPF/PuzzleParty?node-id=20-874&t=XoYifAVfWuipMiQ6-0" target="_blank">↗ Figma</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- F2P -->
-    <div class="tab-panel" id="panel-f2p">
-      <div class="panel-header">
-        <div class="panel-icon">[♾]</div>
-        <div>
-          <p class="panel-title" data-en="F2P, Multiplayer & Mobile" data-es="F2P, Multijugador y Móvil" data-de="F2P, Multiplayer & Mobile">F2P, Multiplayer & Mobile</p>
-          <p class="panel-subtitle">RETENTION · ECONOMY · SOCIAL MECHANICS · KPIs</p>
-        </div>
-      </div>
-      <p class="panel-desc"
-         data-en="In-depth knowledge of the design systems that drive success in mobile, multiplayer, and Free-to-Play games — from retention loops and social mechanics to in-game economies built for long-term engagement. Fluency in F2P KPIs: DAU, MAU, ARPU, LTV, churn rate, and how to design features with these metrics at the center. Applied analysis of market-leading titles to decode onboarding flows, premium content strategies, and the mechanics that make players stay."
-         data-es="Conocimiento profundo de los sistemas de diseño que impulsan el éxito en juegos F2P, multijugador y móviles — desde loops de retención y mecánicas sociales hasta economías de juego para el compromiso a largo plazo. Fluidez en KPIs de F2P: DAU, MAU, ARPU, LTV, tasa de abandono. Análisis aplicado de títulos líderes del mercado para descifrar onboarding, estrategias de contenido premium y mecánicas de retención."
-         data-de="Tiefgehendes Wissen über Erfolgssysteme in F2P-, Multiplayer- und Mobile-Spielen. Retention-Loops, soziale Mechaniken, Spielwirtschaft. F2P-KPIs: DAU, MAU, ARPU, LTV, Churn Rate. Angewandte Analyse marktführender Titel.">In-depth knowledge of the design systems that drive success in mobile, multiplayer, and Free-to-Play games — from retention loops and social mechanics to in-game economies built for long-term engagement. Fluency in F2P KPIs: DAU, MAU, ARPU, LTV, churn rate, and how to design features with these metrics at the center. Applied analysis of market-leading titles to decode onboarding flows, premium content strategies, and the mechanics that make players stay.</p>
-      <p class="comp-label">COMPETENCIES</p>
-      <div class="comp-tags">
-        <span class="comp-tag" data-en="Retention Design" data-es="Diseño de Retención" data-de="Retention-Design">Retention Design</span>
-        <span class="comp-tag" data-en="Social Mechanics" data-es="Mecánicas Sociales" data-de="Soziale Mechaniken">Social Mechanics</span>
-        <span class="comp-tag" data-en="Game Economy" data-es="Economía de Juego" data-de="Spielwirtschaft">Game Economy</span>
-        <span class="comp-tag">DAU / MAU</span>
-        <span class="comp-tag">ARPU / LTV</span>
-        <span class="comp-tag" data-en="KPI Design" data-es="Diseño de KPIs" data-de="KPI-Design">KPI Design</span>
-        <span class="comp-tag" data-en="Onboarding Flow" data-es="Flujo de Onboarding" data-de="Onboarding-Flow">Onboarding Flow</span>
-        <span class="comp-tag" data-en="Monetization" data-es="Monetización" data-de="Monetarisierung">Monetization</span>
-        <span class="comp-tag" data-en="Mobile Design" data-es="Diseño Móvil" data-de="Mobile Design">Mobile Design</span>
-      </div>
-
-      <p class="doc-cards-label" data-en="// PROJECT SAMPLES" data-es="// MUESTRAS DE PROYECTO" data-de="// PROJEKTBEISPIELE">// PROJECT SAMPLES</p>
-      <div class="doc-cards">
-
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/analisis-relacional-juegos-casual-hardcore.png" alt="Análisis Casual vs Hardcore">
-          <div class="doc-card-body">
-            <p class="doc-card-type" data-en="COMPARATIVE ANALYSIS" data-es="ANÁLISIS COMPARATIVO" data-de="VERGLEICHSANALYSE">COMPARATIVE ANALYSIS</p>
-            <p class="doc-card-title" data-en="Casual vs. Hardcore Design" data-es="Diseño Casual vs. Hardcore" data-de="Casual vs. Hardcore Design">Casual vs. Hardcore Design</p>
-            <p class="doc-card-sub" data-en="Side-by-side analysis of Echo Point Nova and Ghostrunner examining how shared mechanics — movement as the core loop — lead to radically different player experiences through divergent design decisions in difficulty, session length, juiciness, and audience identity." data-es="Análisis comparativo de Echo Point Nova y Ghostrunner: cómo mecánicas similares —el movimiento como núcleo— producen experiencias radicalmente distintas a través de decisiones divergentes en dificultad, duración de sesión, game feel e identidad de público." data-de="Vergleichsanalyse von Echo Point Nova und Ghostrunner: wie ähnliche Mechaniken durch abweichende Designentscheidungen zu grundlegend unterschiedlichen Spielerfahrungen führen.">Side-by-side analysis of Echo Point Nova and Ghostrunner examining how shared mechanics — movement as the core loop — lead to radically different player experiences through divergent design decisions in difficulty, session length, juiciness, and audience identity.</p>
-            <a class="doc-card-btn" href="docs/analisis-comparativo.pdf" target="_blank">↗ <span data-en="View document" data-es="Ver documento" data-de="Dokument öffnen">View document</span></a>
-          </div>
-        </div>
-
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/analisis-brawl-stars.png" alt="Análisis F2P Brawl Stars">
-          <div class="doc-card-body">
-            <p class="doc-card-type" data-en="F2P ANALYSIS" data-es="ANÁLISIS F2P" data-de="F2P-ANALYSE">F2P ANALYSIS</p>
-            <p class="doc-card-title">Brawl Stars — F2P Analysis</p>
-            <p class="doc-card-sub" data-en="In-depth study of Brawl Stars as a mobile F2P title: retention mechanics, social systems, monetization model, KPI structure, and the design decisions that sustain long-term player engagement." data-es="Estudio detallado de Brawl Stars como título F2P para móvil: mecánicas de retención, sistemas sociales, modelo de monetización, estructura de KPIs y las decisiones de diseño que sostienen el compromiso del jugador a largo plazo." data-de="Eingehende Studie zu Brawl Stars als mobiles F2P-Spiel: Retention-Mechaniken, soziale Systeme, Monetarisierungsmodell und KPI-Struktur.">In-depth study of Brawl Stars as a mobile F2P title: retention mechanics, social systems, monetization model, KPI structure, and the design decisions that sustain long-term player engagement.</p>
-            <a class="doc-card-btn" href="docs/analisis-f2p.pdf" target="_blank">↗ <span data-en="View document" data-es="Ver documento" data-de="Dokument öffnen">View document</span></a>
-          </div>
-        </div>
-
-        <div class="doc-card">
-          <img class="doc-card-preview" src="docs/preview/feature-documentation.png" alt="Feature Documentation — Prestige Forge">
-          <div class="doc-card-body">
-            <p class="doc-card-type">FEATURE DOCUMENTATION</p>
-            <p class="doc-card-title">Prestige Forge — League of Legends</p>
-            <p class="doc-card-sub" data-en="Full feature design proposal for League of Legends targeting ARPPU growth. Defines Forge Shards — a global accumulation system rewarding all forms of spending — including rules, cost tables, UI specification, and a GQM tracking structure with 10 KPIs." data-es="Propuesta completa de diseño de feature para League of Legends enfocada en el crecimiento del ARPPU. Define Forge Shards —un sistema de acumulación global que recompensa todo tipo de gasto— incluyendo reglas, tablas de costes, especificación de UI y una estructura GQM de seguimiento con 10 KPIs." data-de="Vollständiger Feature-Design-Vorschlag für League of Legends zur ARPPU-Steigerung. Definiert Forge Shards — ein globales Akkumulationssystem — mit Regeln, Kostentabellen, UI-Spezifikation und GQM-Tracking mit 10 KPIs.">Full feature design proposal for League of Legends targeting ARPPU growth. Defines Forge Shards — a global accumulation system rewarding all forms of spending — including rules, cost tables, UI specification, and a GQM tracking structure with 10 KPIs.</p>
-            <a class="doc-card-btn" href="docs/feature-documentation.pdf" target="_blank">↗ <span data-en="View document" data-es="Ver documento" data-de="Dokument öffnen">View document</span></a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- GAMEPLAY -->
-    <div class="tab-panel" id="panel-gameplay">
-      <div class="panel-header">
-        <div class="panel-icon">[▶]</div>
-        <div>
-          <p class="panel-title" data-en="Gameplay & Prototyping" data-es="Gameplay y Prototipado" data-de="Gameplay & Prototyping">Gameplay & Prototyping</p>
-          <p class="panel-subtitle">BLUEPRINTS · AI · COMBAT · ANIMATION · CAMERAS</p>
-        </div>
-      </div>
-      <p class="panel-desc"
-         data-en="Advanced gameplay implementation using Unreal Engine Blueprints — building complex interactive systems where multiple game elements interact in real time. Full character animation pipelines, combat system architecture with combos and input-mapped actions (jump, crouch, sprint, attack, dodge, dance). Camera system implementation across multiple perspectives: static isometric, first-person, and third-person. AI-driven enemy behavior using NavMesh for intelligent navigation and dynamic responses. All approaches are engine-agnostic and transferable to Unity."
-         data-es="Implementación avanzada de gameplay con Blueprints de Unreal Engine — sistemas interactivos complejos con múltiples elementos en tiempo real. Pipelines completos de animación de personajes, arquitectura de sistemas de combate con combos e inputs mapeados (saltar, agacharse, sprint, atacar, esquivar, bailar). Sistemas de cámara en múltiples perspectivas: isométrica estática, primera y tercera persona. IA de enemigos con NavMesh. Todos los enfoques son transferibles a Unity."
-         data-de="Fortgeschrittene Gameplay-Implementierung mit UE Blueprints. Animations-Pipelines, Kampfsystemarchitektur mit Combos und Input-Mapping. Kamerasysteme in mehreren Perspektiven. KI-Feindverhalten mit NavMesh. Auf Unity übertragbar.">Advanced gameplay implementation using Unreal Engine Blueprints — building complex interactive systems where multiple game elements interact in real time. Full character animation pipelines, combat system architecture with combos and input-mapped actions (jump, crouch, sprint, attack, dodge, dance). Camera system implementation across multiple perspectives: static isometric, first-person, and third-person. AI-driven enemy behavior using NavMesh for intelligent navigation and dynamic responses. All approaches are engine-agnostic and transferable to Unity.</p>
-      <p class="comp-label">COMPETENCIES</p>
-      <div class="comp-tags">
-        <span class="comp-tag tool">Blueprints (UE)</span>
-        <span class="comp-tag" data-en="Character Animation" data-es="Animación de Personajes" data-de="Charakter-Animation">Character Animation</span>
-        <span class="comp-tag" data-en="Combat Systems" data-es="Sistemas de Combate" data-de="Kampfsysteme">Combat Systems</span>
-        <span class="comp-tag" data-en="Input Mapping" data-es="Mapeo de Inputs" data-de="Input-Mapping">Input Mapping</span>
-        <span class="comp-tag" data-en="Isometric Camera" data-es="Cámara Isométrica" data-de="Isometrische Kamera">Isometric Camera</span>
-        <span class="comp-tag" data-en="FPS / TPS Camera" data-es="Cámara 1a / 3a persona" data-de="Ego / 3rd-Person-Kamera">FPS / TPS Camera</span>
-        <span class="comp-tag">NavMesh AI</span>
-        <span class="comp-tag" data-en="Combo Systems" data-es="Sistemas de Combos" data-de="Combo-Systeme">Combo Systems</span>
-        <span class="comp-tag" data-en="Rapid Prototyping" data-es="Prototipado Rápido" data-de="Rapid Prototyping">Rapid Prototyping</span>
-        <span class="comp-tag" data-en="QA Session Design" data-es="Diseño de Sesiones de QA" data-de="QA-Session-Design">QA Session Design</span>
-      </div>
-    </div>
-
-  </div>
+<div class="hero-photo">
+<figure><img src="docs/preview/clawsandcueballs.png" data-fb="https://img.itch.zone/aW1nLzMyODgwNTEyLnBuZw==/original/XJkpyj.png|docs/preview/gdd-claws-and-cue-balls.png" onerror="var f=(this.dataset.fb||'').split('|');var n=f.shift();this.dataset.fb=f.join('|');if(n){this.src=n}else{this.onerror=null}" alt="Claws &amp; Cue Balls"><figcaption class="lbl pair"><span>Fig. 01</span> <span>Claws &amp; Cue Balls, UE5, Master's final project</span></figcaption></figure>
+<span class="tape" aria-hidden="true"></span>
+<span class="stamp">Featured</span>
+<p class="note">↑ Coming soon to Steam</p>
 </div>
-
-<div class="divider"></div>
-
-<!-- CERTIFICATIONS -->
-<section>
-  <p class="section-label" data-en="06 // CERTIFICATIONS" data-es="06 // CERTIFICACIONES" data-de="06 // ZERTIFIKATE">06 // CERTIFICATIONS</p>
-  <h2 class="section-title" data-en="Courses & Certs" data-es="Cursos y Certificados" data-de="Kurse & Zertifikate">Courses & Certs</h2>
-  <div class="list-items">
-    <div class="list-item scroll-reveal"><span class="list-item-icon">[★]</span><div><strong data-en="Certified Associate Project Manager (CAPM)" data-es="Certified Associate Project Manager (CAPM)" data-de="Certified Associate Project Manager (CAPM)">Certified Associate Project Manager (CAPM)</strong><span data-en="Project Management Institute · In progress" data-es="Project Management Institute · En curso" data-de="Project Management Institute · In Bearbeitung">Project Management Institute · In progress</span></div></div>
-    <div class="list-item scroll-reveal"><span class="list-item-icon">[✓]</span><div><strong data-en="Artiminds RPS Software Certification" data-es="Certificación de Software Artiminds RPS" data-de="Artiminds RPS Software-Zertifizierung">Artiminds RPS Software Certification</strong><span data-en="ArtiMinds Robotics, Germany · Sponsored by Volkswagen AG · 2024" data-es="ArtiMinds Robotics, Alemania · Patrocinado por Volkswagen AG · 2024" data-de="ArtiMinds Robotics, Deutschland · Gesponsert von Volkswagen AG · 2024">ArtiMinds Robotics, Germany · Sponsored by Volkswagen AG · 2024</span></div></div>
-    <div class="list-item scroll-reveal"><span class="list-item-icon">[✓]</span><div><strong data-en="Universal Robots Certification (e-Series & CB3)" data-es="Certificación Universal Robots (e-Series & CB3)" data-de="Universal Robots Zertifizierung (e-Series & CB3)">Universal Robots Certification (e-Series & CB3)</strong><span data-en="Universal Robots, Germany · Sponsored by Volkswagen AG · 2024" data-es="Universal Robots, Alemania · Patrocinado por Volkswagen AG · 2024" data-de="Universal Robots, Deutschland · Gesponsert von Volkswagen AG · 2024">Universal Robots, Germany · Sponsored by Volkswagen AG · 2024</span></div></div>
-    <div class="list-item scroll-reveal"><span class="list-item-icon">[✓]</span><div><strong data-en="Video Game Design & Development" data-es="Diseño y Desarrollo de Videojuegos" data-de="Videospieldesign & -entwicklung">Video Game Design & Development</strong><span data-en="EBAC, México · 2022" data-es="EBAC, México · 2022" data-de="EBAC, Mexiko · 2022">EBAC, México · 2022</span></div></div>
-    <div class="list-item scroll-reveal"><span class="list-item-icon">[✓]</span><div><strong data-en="LabView Software Course" data-es="Curso de Software LabView" data-de="LabView Software-Kurs">LabView Software Course</strong><span data-en="National Institute of Astrophysics, Optics & Electronics, México · 2020" data-es="Instituto Nacional de Astrofísica, Óptica y Electrónica, México · 2020" data-de="Nationales Institut für Astrophysik, Optik & Elektronik, Mexiko · 2020">National Institute of Astrophysics, Optics & Electronics, México · 2020</span></div></div>
-  </div>
 </section>
-
-<div class="divider"></div>
-
-<!-- ACHIEVEMENTS -->
-<section>
-  <p class="section-label" data-en="07 // ACHIEVEMENTS" data-es="07 // LOGROS" data-de="07 // LEISTUNGEN">07 // ACHIEVEMENTS</p>
-  <h2 class="section-title" data-en="Academic Participations" data-es="Participaciones Académicas" data-de="Akademische Teilnahmen">Academic Participations</h2>
-  <div class="list-items">
-    <div class="list-item scroll-reveal"><span class="list-item-icon">[◈]</span><div><strong data-en="Guerrilla Game Festival 2026 — Indie Video Game Convention" data-es="Guerrilla Game Festival 2026 — Convención de Videojuegos Independientes" data-de="Guerrilla Game Festival 2026 — Indie-Videospielkonvention">Guerrilla Game Festival 2026 — Indie Video Game Convention</strong><span data-en="Showcasing the video game «Claws &amp; Cue Balls»" data-es="Presentación del videojuego «Claws &amp; Cue Balls»" data-de="Präsentation des Videospiels «Claws &amp; Cue Balls»">Showcasing the video game «Claws &amp; Cue Balls»</span></div></div>
-    <div class="list-item scroll-reveal"><span class="list-item-icon">[◈]</span><div><strong data-en="KOSPIE – DAAD Exchange Program" data-es="Programa de Intercambio KOSPIE – DAAD" data-de="KOSPIE – DAAD Austauschprogramm">KOSPIE – DAAD Exchange Program</strong><span>2023 — 2024</span></div></div>
-    <div class="list-item scroll-reveal"><span class="list-item-icon">[◈]</span><div><strong data-en="CANSAT 2023 — Iberoamerican Satellite Contest" data-es="CANSAT 2023 — Concurso Iberoamericano de Satélites" data-de="CANSAT 2023 — Iberoamerikanischer Satellitenwettbewerb">CANSAT 2023 — Iberoamerican Satellite Contest</strong><span data-en="21st place out of 82 teams" data-es="Lugar 21 de 82 equipos" data-de="21. Platz von 82 Teams">21st place out of 82 teams</span></div></div>
-    <div class="list-item scroll-reveal"><span class="list-item-icon">[◈]</span><div><strong data-en="ROBOTEC 2022 — Line Tracker Contest" data-es="ROBOTEC 2022 — Concurso de Seguidor de Línea" data-de="ROBOTEC 2022 — Linienverfolgungswettbewerb">ROBOTEC 2022 — Line Tracker Contest</strong><span data-en="Participant" data-es="Participante" data-de="Teilnehmer">Participant</span></div></div>
-    <div class="list-item scroll-reveal"><span class="list-item-icon">[◈]</span><div><strong data-en="Technological Innovation Competition" data-es="Concurso de Innovación Tecnológica" data-de="Technologischer Innovationswettbewerb">Technological Innovation Competition</strong><span data-en="Participant · 2019" data-es="Participante · 2019" data-de="Teilnehmer · 2019">Participant · 2019</span></div></div>
-  </div>
+<section class="block">
+<h2>Published games</h2>
+<div class="games">
+<article class="game"><span class="ftab">Game 01, TFM</span><div class="gcard"><img src="docs/preview/clawsandcueballs.png" data-fb="https://img.itch.zone/aW1nLzMyODgwNTEyLnBuZw==/original/XJkpyj.png|docs/preview/gdd-claws-and-cue-balls.png" onerror="var f=(this.dataset.fb||'').split('|');var n=f.shift();this.dataset.fb=f.join('|');if(n){this.src=n}else{this.onerror=null}" alt="Claws &amp; Cue Balls" loading="lazy"><span class="lbl">Unreal Engine, billiards roguelite</span><h3>Claws &amp; Cue Balls</h3><p>Control a cat on a pool table where every shot is a tactical decision. Master the English (spin) system to control the cue ball and clear enemies before they overrun the table. Coming soon to Steam.</p><div class="glinks"><a href="https://valelizu.itch.io/claws-and-cue-balls" target="_blank" rel="noopener">Play on itch.io ↗</a><a href="https://app.notion.com/p/GAME-DESING-DOCUMENT-CLAWS-CUE-BALLS-2e38a8b95aec80d99140d4b7fba8274d" target="_blank" rel="noopener">GDD ↗</a></div></div></article>
+<article class="game"><span class="ftab">Game 02</span><div class="gcard"><img src="docs/preview/goblin-td.png" alt="Goblin TD" loading="lazy"><span class="lbl">Unity, tower defense</span><h3>Goblin TD</h3><p>Goblins are your most valuable resource: assign them to gather, build and defend. Balance your economy, expand your population and survive increasingly dangerous waves.</p><div class="glinks"><a href="https://valelizu.itch.io/goblin-td" target="_blank" rel="noopener">Play on itch.io ↗</a></div></div></article>
+<article class="game"><span class="ftab">Game 03, game jam</span><div class="gcard"><img src="docs/preview/el-pacto.png" alt="El Pacto" loading="lazy"><span class="lbl">Easy FPS Editor, 2.5D stealth</span><h3>El Pacto</h3><p>A raycasting stealth game and the most popular game of its game jam. My role: gameplay programming, technical design and technical writing.</p><div class="glinks"><a href="https://jaraaracil.itch.io/el-pacto" target="_blank" rel="noopener">Play on itch.io ↗</a><a href="https://app.notion.com/p/42023a93e7cf802c9431d91ae28e88de" target="_blank" rel="noopener">GDD ↗</a></div></div></article>
+<article class="game"><span class="ftab">Game 04, game jam</span><div class="gcard"><img src="docs/preview/submanin.png" alt="SubManin" loading="lazy"><span class="lbl">Unity 6.3, arcade</span><h3>SubManin</h3><p>Pilot a submarine with the mouse alone through checkpoint rings, dodging bombs against the clock. Finalist for best game of its game jam.</p><div class="glinks"><a href="https://solairegwyn.itch.io/sub-manin" target="_blank" rel="noopener">Play on itch.io ↗</a></div></div></article>
+</div>
 </section>
-
-<div class="divider"></div>
-
-<!-- GAMES -->
-<section>
-  <p class="section-label" data-en="08 // GAMES" data-es="08 // JUEGOS" data-de="08 // SPIELE">08 // GAMES</p>
-  <h2 class="section-title" data-en="Published Games" data-es="Juegos Publicados" data-de="Veröffentlichte Spiele">Published Games</h2>
-  <div class="game-cards">
-
-    <div class="game-card scroll-reveal">
-      <img class="game-card-img" src="docs/preview/gdd-claws-and-cue-balls.png" alt="Claws & Cue Balls">
-      <div class="game-card-body">
-        <p class="game-card-tag">UNREAL ENGINE · TFM <span class="game-card-badge">TFM</span></p>
-        <p class="game-card-title">Claws &amp; Cue Balls</p>
-        <p class="game-card-desc" data-en="Billiards-meets-roguelite: control a cat navigating a pool table where every shot is a tactical decision. Master English system to control the cue ball and clear enemies before they overrun the table." data-es="Billar meets roguelite: controla un gato navegando una mesa de billar donde cada tiro es una decisión táctica. Domina el sistema inglés para controlar la bola blanca y elimina enemigos antes de que invadan la mesa." data-de="Billard trifft Roguelite: Steuere eine Katze auf einem Billardtisch, wo jeder Schuss eine taktische Entscheidung ist.">Billiards-meets-roguelite: control a cat navigating a pool table where every shot is a tactical decision. Master English system to control the cue ball and clear enemies before they overrun the table.</p>
-        <a class="game-card-link" href="https://valelizu.itch.io/claws-and-cue-balls" target="_blank">↗ <span data-en="Play on itch.io" data-es="Jugar en itch.io" data-de="Auf itch.io spielen">Play on itch.io</span></a>
-      </div>
-    </div>
-
-    <div class="game-card scroll-reveal">
-      <img class="game-card-img" src="docs/preview/goblin-td.png" alt="Goblin TD">
-      <div class="game-card-body">
-        <p class="game-card-tag">UNITY · TOWER DEFENSE</p>
-        <p class="game-card-title">Goblin TD</p>
-        <p class="game-card-desc" data-en="Goblin TD is a tower defense game where goblins are your most valuable resource. Assign them to gather resources, build structures, and operate defenses as you prepare for each enemy wave. Balance your economy, expand your population, unlock upgrades, and decide how to use your limited workforce to survive increasingly dangerous attacks." data-es="Goblin TD es un tower defense donde los goblins son tu recurso más valioso. Asígnalos para recolectar recursos, construir estructuras y operar defensas mientras te preparas para cada oleada. Equilibra tu economía, expande tu población, desbloquea mejoras y decide cómo usar tu limitada fuerza de trabajo para sobrevivir ataques cada vez más peligrosos." data-de="Goblin TD ist ein Tower-Defense-Spiel, in dem Goblins deine wertvollste Ressource sind. Weise sie zu, um Ressourcen zu sammeln, Strukturen zu bauen und Verteidigungen zu bedienen, während du dich auf jede Welle vorbereitest.">Goblin TD is a tower defense game where goblins are your most valuable resource. Assign them to gather resources, build structures, and operate defenses as you prepare for each enemy wave. Balance your economy, expand your population, unlock upgrades, and decide how to use your limited workforce to survive increasingly dangerous attacks.</p>
-        <a class="game-card-link" href="https://valelizu.itch.io/goblin-td" target="_blank">↗ <span data-en="Play on itch.io" data-es="Jugar en itch.io" data-de="Auf itch.io spielen">Play on itch.io</span></a>
-      </div>
-    </div>
-
-  </div>
+<section class="block">
+<div class="bhead"><h2>Master's specializations</h2><span class="lbl">UE Madrid, 2025-2026</span></div>
+<p class="intro">Developed throughout the Master's in Video Game Design &amp; Development. Each area is hands-on, project-based work applied to real game productions.</p>
+<div class="stabs" role="group" aria-label="Specialization"><button type="button" data-spec="0">Design Theory</button><button type="button" data-spec="1">Engines &amp; Tools</button><button type="button" data-spec="2">Level Design</button><button type="button" data-spec="3">UX &amp; Interfaces</button><button type="button" data-spec="4">F2P &amp; Mobile</button><button type="button" data-spec="5">Gameplay &amp; Proto</button></div><div class="sbox"><div class="spanel" data-spanel="0"><div class="shead"><h3>Design Theory</h3><span class="lbl red">Documentation, methodology, communication</span></div><p>Mastery of the complete game design documentation pipeline, from the high-concept One Pager to the comprehensive Game Design Document. The One Pager captures the essence of the concept with clarity and focus; the Ten Pager structures the creative vision and core mechanics in detail; full GDDs cover systems, economy, progression and tone; and Level Design Documents map every spatial and interaction blueprint. Flow diagrams chart system logic, player decision trees and state transitions. Every deliverable is built to communicate vision to teams, stakeholders and production pipelines.</p><div class="chips"><span class="chip">One Pager</span><span class="chip">Ten Pager</span><span class="chip">GDD</span><span class="chip">LDD</span><span class="chip">Flow Diagrams</span><span class="chip">Systems Design</span><span class="chip">Game Economy</span><span class="chip">Progression Design</span></div><div class="docs"><div class="doc"><img src="docs/preview/one-pager-debut.png" alt="DEBUT" loading="lazy"><div><span class="lbl red">One Pager</span><strong>DEBUT</strong><span class="sub">Tower Defense / Musical, PC, Mega Games</span><div class="glinks"><a href="docs/one-pager-debut.pdf">View document ↗</a></div></div></div><div class="doc"><img src="docs/preview/ten-pager-purrfect-reroll.png" alt="Purrfect Reroll" loading="lazy"><div><span class="lbl red">Ten Pager</span><strong>Purrfect Reroll</strong><span class="sub">Roguelite RPG, pixel art, Quantum Purrticles Games</span><div class="glinks"><a href="docs/ten-pager-purrfect-reroll.pdf">View document ↗</a></div></div></div><div class="doc"><img src="docs/preview/core-loop-tft.png" alt="Teamfight Tactics" loading="lazy"><div><span class="lbl red">Core loop analysis</span><strong>Teamfight Tactics</strong><span class="sub">Replayable and compulsion loop, Lovell framework</span><div class="glinks"><a href="docs/core-loop-tft.pdf">View document ↗</a></div></div></div><div class="doc"><img src="docs/preview/gdd-claws-and-cue-balls.png" alt="Claws &amp; Cue Balls" loading="lazy"><div><span class="lbl red">Game Design Document, TFM</span><strong>Claws &amp; Cue Balls</strong><span class="sub">Billiards roguelite in Unreal Engine, Master&#x27;s final project</span><div class="glinks"><a href="https://app.notion.com/p/GAME-DESING-DOCUMENT-CLAWS-CUE-BALLS-2e38a8b95aec80d99140d4b7fba8274d" target="_blank" rel="noopener">View GDD ↗</a></div></div></div></div></div><div class="spanel" data-spanel="1" hidden><div class="shead"><h3>Engines &amp; Tools</h3><span class="lbl red">Unity, Unreal, version control, team workflow</span></div><p>Production-level command of Unity and Unreal Engine: integrating complex features, scripting gameplay systems and managing full project pipelines. Collaborative development through GitLab, GitHub and Sourcetree with Git LFS for heavy asset management. Project planning and task distribution via Trello. Effective as a solo developer and within multidisciplinary teams across shared repositories.</p><div class="chips"><span class="chip">Unity</span><span class="chip">Unreal Engine</span><span class="chip">Easy FPS Editor</span><span class="chip">GitLab</span><span class="chip">GitHub</span><span class="chip">Sourcetree</span><span class="chip">Git LFS</span><span class="chip">Trello</span><span class="chip">Feature Integration</span><span class="chip">Team Collaboration</span></div><div class="docs"><div class="doc"><img src="docs/preview/goblin-td.png" alt="Goblin TD" loading="lazy"><div><span class="lbl red">Unity, tower defense</span><strong>Goblin TD</strong><span class="sub">Built with Unity using GitHub collaboration, Git LFS and Trello for task management.</span><div class="glinks"><a href="https://valelizu.itch.io/goblin-td" target="_blank" rel="noopener">Play on itch.io ↗</a></div></div></div><div class="doc"><img src="docs/preview/2d-platformer.png" alt="2D Platformer Prototype" loading="lazy"><div><span class="lbl red">Unity, 2D platformer</span><strong>2D Platformer Prototype</strong><span class="sub">Prototype built in Unity exploring 2D platformer mechanics and feature integration.</span><div class="glinks"><a href="docs/prototipo-2d-platformer-doc.pdf">View document ↗</a></div></div></div></div></div><div class="spanel" data-spanel="2" hidden><div class="shead"><h3>Level Design</h3><span class="lbl red">2D, 3D, layout, blockout, atmosphere</span></div><p>End-to-end level design for 2D and 3D environments, from initial layout sketches through engine blockouts to full atmospheric dressing. Spatial iteration with POV testing and dimensional calibration so the player experience reads as intended. Moodboards set the visual and emotional tone before production begins, and beat charts map gameplay intensity and pacing across every location.</p><div class="chips"><span class="chip">2D Level Design</span><span class="chip">3D Level Design</span><span class="chip">Layout</span><span class="chip">Blockout</span><span class="chip">Moodboard</span><span class="chip">Beat Chart</span><span class="chip">POV Testing</span><span class="chip">Pacing Design</span><span class="chip">Atmosphere &amp; Dressing</span></div><div class="docs"><div class="doc"><img src="docs/preview/layout-pptx.png" alt="Level Layout" loading="lazy"><div><span class="lbl red">Layout</span><strong>Level Layout</strong><span class="sub">Initial layout design and spatial planning for the level.</span><div class="glinks"><a href="docs/layout-pptx.pdf">View document ↗</a></div></div></div><div class="doc"><img src="docs/preview/blockout-whitebox.png" alt="Blockout / Whitebox" loading="lazy"><div><span class="lbl red">Blockout / whitebox</span><strong>Blockout / Whitebox</strong><span class="sub">Engine blockout stage: dimensional calibration and POV testing.</span><div class="glinks"><a href="docs/blockout-whitebox.pdf">View document ↗</a></div></div></div><div class="doc"><img src="docs/preview/cambios-por-feedback.png" alt="Changes from Feedback" loading="lazy"><div><span class="lbl red">Iteration and feedback</span><strong>Changes from Feedback</strong><span class="sub">Level revisions based on QA sessions and playtesting feedback.</span><div class="glinks"><a href="docs/cambios-por-feedback.pdf">View document ↗</a></div></div></div><div class="doc"><img src="docs/preview/vestido-final-del-nivel.png" alt="Final Level Dressing" loading="lazy"><div><span class="lbl red">Final dressing</span><strong>Final Level Dressing</strong><span class="sub">Atmospheric dressing and final visual pass of the level.</span><div class="glinks"><a href="docs/vestido-final-del-nivel.pdf">View document ↗</a></div></div></div></div></div><div class="spanel" data-spanel="3" hidden><div class="shead"><h3>UX &amp; Interfaces</h3><span class="lbl red">Menus, HUD, flow, Figma, leitmotiv</span></div><p>Full-spectrum UI/UX for games, covering every screen that defines the player journey before, during and after gameplay. Menus, HUDs and transitions built on a cohesive leitmotiv that aligns audio, typography, color and visual language with the game&#x27;s identity and audience. Screen-flow prototyping in Figma, including multi-resolution design for different platforms.</p><div class="chips"><span class="chip">Figma</span><span class="chip">HUD Design</span><span class="chip">Menu Systems</span><span class="chip">Screen Flow</span><span class="chip">Leitmotiv</span><span class="chip">Multi-resolution</span><span class="chip">Typography</span><span class="chip">Audio UX</span></div><div class="docs"><div class="doc"><img src="docs/preview/estandares-convenciones.png" alt="Standards, Conventions &amp; UX/UI Examples" loading="lazy"><div><span class="lbl red">UX/UI analysis</span><strong>Standards, Conventions &amp; UX/UI Examples</strong><span class="sub">Two-part analysis: written report and presentation deck.</span><div class="glinks"><a href="docs/buscando-errores-de-dise%C3%B1o.pdf">Report (PDF) ↗</a><a href="docs/uxui.pdf">Slides (PDF) ↗</a></div></div></div><div class="doc"><img src="docs/preview/puzzle-party-figma.png" alt="Puzzle Party: UI Design" loading="lazy"><div><span class="lbl red">Figma UI prototype</span><strong>Puzzle Party: UI Design</strong><span class="sub">Screen-flow prototype and UI implementation, with Figma file and gameplay video.</span><div class="glinks"><a href="https://www.figma.com/design/YW3Xf9kCWxjk2Yh59z3nPF/PuzzleParty?node-id=20-874&amp;t=XoYifAVfWuipMiQ6-0" target="_blank" rel="noopener">Figma ↗</a><a href="docs/puzzle-party-ui.mp4">Video ↗</a></div></div></div><div class="doc"><img src="docs/preview/flujo-figma.png" alt="Puzzle Party: Screen Flow" loading="lazy"><div><span class="lbl red">Screen flow</span><strong>Puzzle Party: Screen Flow</strong><span class="sub">Full screen-flow documentation and Figma prototype.</span><div class="glinks"><a href="docs/flujo-doc.pdf">View document ↗</a><a href="https://www.figma.com/design/YW3Xf9kCWxjk2Yh59z3nPF/PuzzleParty?node-id=20-874&amp;t=XoYifAVfWuipMiQ6-0" target="_blank" rel="noopener">Figma ↗</a></div></div></div></div></div><div class="spanel" data-spanel="4" hidden><div class="shead"><h3>F2P &amp; Mobile</h3><span class="lbl red">Retention, economy, social mechanics, KPIs</span></div><p>Design systems behind mobile, multiplayer and Free-to-Play games: retention loops, social mechanics and in-game economies built for long-term engagement. Fluent in F2P KPIs (DAU, MAU, ARPU, LTV, churn rate) and in designing features with those metrics at the centre, with applied analysis of market-leading titles.</p><div class="chips"><span class="chip">Retention Design</span><span class="chip">Social Mechanics</span><span class="chip">Game Economy</span><span class="chip">DAU / MAU</span><span class="chip">ARPU / LTV</span><span class="chip">KPI Design</span><span class="chip">Onboarding Flow</span><span class="chip">Monetization</span><span class="chip">Mobile Design</span></div><div class="docs"><div class="doc"><img src="docs/preview/analisis-relacional-juegos-casual-hardcore.png" alt="Casual vs. Hardcore Design" loading="lazy"><div><span class="lbl red">Comparative analysis</span><strong>Casual vs. Hardcore Design</strong><span class="sub">Echo Point Nova and Ghostrunner: shared movement loops, radically different player experiences.</span><div class="glinks"><a href="docs/analisis-comparativo.pdf">View document ↗</a></div></div></div><div class="doc"><img src="docs/preview/analisis-brawl-stars.png" alt="Brawl Stars: F2P Analysis" loading="lazy"><div><span class="lbl red">F2P analysis</span><strong>Brawl Stars: F2P Analysis</strong><span class="sub">Retention mechanics, social systems, monetization model and KPI structure.</span><div class="glinks"><a href="docs/analisis-f2p.pdf">View document ↗</a></div></div></div><div class="doc"><img src="docs/preview/feature-documentation.png" alt="Prestige Forge: League of Legends" loading="lazy"><div><span class="lbl red">Feature documentation</span><strong>Prestige Forge: League of Legends</strong><span class="sub">Feature proposal targeting ARPPU growth, with rules, cost tables, UI spec and 10 KPIs.</span><div class="glinks"><a href="docs/feature-documentation.pdf">View document ↗</a></div></div></div></div></div><div class="spanel" data-spanel="5" hidden><div class="shead"><h3>Gameplay &amp; Proto</h3><span class="lbl red">Blueprints, AI, combat, animation, cameras</span></div><p>Gameplay implementation with Unreal Engine Blueprints, building systems where multiple game elements interact in real time. Character animation pipelines, combat with combos and input-mapped actions (jump, crouch, sprint, attack, dodge, dance), isometric, first- and third-person cameras, and NavMesh-driven enemy AI. All approaches transfer to Unity.</p><div class="chips"><span class="chip">Blueprints (UE)</span><span class="chip">Character Animation</span><span class="chip">Combat Systems</span><span class="chip">Input Mapping</span><span class="chip">Isometric Camera</span><span class="chip">FPS / TPS Camera</span><span class="chip">NavMesh AI</span><span class="chip">Combo Systems</span><span class="chip">Rapid Prototyping</span><span class="chip">QA Session Design</span></div></div></div>
 </section>
-
-<!-- LANGUAGES -->
-<section>
-  <p class="section-label" data-en="09 // LANGUAGES" data-es="09 // IDIOMAS" data-de="09 // SPRACHEN">09 // LANGUAGES</p>
-  <h2 class="section-title" data-en="Multilingual" data-es="Multilingüe" data-de="Mehrsprachig">Multilingual</h2>
-  <div class="lang-grid">
-    <div class="lang-card scroll-reveal"><p class="lang-name" data-en="Spanish" data-es="Español" data-de="Spanisch">Spanish</p><p class="lang-level" data-en="NATIVE" data-es="NATIVO" data-de="MUTTERSPRACHE">NATIVE</p></div>
-    <div class="lang-card scroll-reveal"><p class="lang-name" data-en="English" data-es="Inglés" data-de="Englisch">English</p><p class="lang-level">C1 · TOEFL ITP</p></div>
-    <div class="lang-card scroll-reveal"><p class="lang-name" data-en="German" data-es="Alemán" data-de="Deutsch">German</p><p class="lang-level">B2 · IIK</p></div>
-  </div>
+<section class="block also">
+<h2>Also on file</h2>
+<div><span class="lbl">Festivals, 2026</span><strong>Claws &amp; Cue Balls on tour</strong><span>Guerrilla Game Festival 2026 and Japan Weekend Madrid 2026.</span><span>BIG Bilbao 2026: nominated for Best University Video Game.</span></div>
+<div><span class="lbl">Course, 2022</span><strong>Video Game Design &amp; Development</strong><span>EBAC, México.</span></div>
 </section>
+<footer class="contact"><div><span class="lbl">Contact</span><a class="mail" href="mailto:axelcastor2000@hotmail.com">axelcastor2000@hotmail.com</a><span>+52 222 763 7007, Puebla, México</span></div><nav aria-label="Links"><a href="https://github.com/axelcrivera" target="_blank" rel="noopener">GitHub</a><a href="https://axel-castorena-rivera.itch.io/" target="_blank" rel="noopener">itch.io</a><a href="https://www.linkedin.com/in/axel-castorena-rivera/" target="_blank" rel="noopener">LinkedIn</a></nav></footer>
+</div>
+</main>
 
-<div class="divider"></div>
-
-<!-- CONTACT -->
-<section>
-  <p class="section-label" data-en="10 // CONTACT" data-es="10 // CONTACTO" data-de="10 // KONTAKT">10 // CONTACT</p>
-  <h2 class="section-title" data-en="Get in Touch" data-es="Contáctame" data-de="Kontakt aufnehmen">Get in Touch</h2>
-  <div class="contact-bar">
-    <a href="mailto:axelcastor2000@hotmail.com" class="contact-item">
-      <span class="icon">✉</span> axelcastor2000@hotmail.com
-    </a>
-    <a href="tel:+522227637007" class="contact-item">
-      <span class="icon">✆</span> +52 222 763 7007
-    </a>
-    <span class="contact-item">
-      <span class="icon">◎</span> Puebla, México
-    </span>
-  </div>
-  <div class="relocation-note">
-    <span class="relocation-dot"></span>
-    <span data-en="Open to relocation worldwide" data-es="Disponible para reubicación a nivel mundial" data-de="Offen für weltweiten Umzug">Open to relocation worldwide</span>
-  </div>
+<main class="skin skin-eng" data-skin="engineering" hidden>
+<div class="wrap">
+<header class="top"><span class="brand">Axel C. Rivera<span class="acc">.</span></span><nav aria-label="Links"><a href="https://github.com/axelcrivera" target="_blank" rel="noopener">GitHub</a><a href="https://axel-castorena-rivera.itch.io/" target="_blank" rel="noopener">itch.io</a><a href="https://www.linkedin.com/in/axel-castorena-rivera/" target="_blank" rel="noopener">LinkedIn</a><div class="lang" role="group" aria-label="Language"><button type="button" data-lang-set="en" lang="en">EN</button><button type="button" data-lang-set="es" lang="es">ES</button><button type="button" data-lang-set="de" lang="de">DE</button></div><div class="theme" role="group" aria-label="Color theme"><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div></nav></header>
+<div class="focus" role="group" aria-label="Portfolio focus"><button type="button" data-focus="design">Game Design</button><button type="button" data-focus="engineering">Engineering</button><button type="button" data-focus="pm">Project Management</button></div>
+<section class="hero">
+<div class="hero-text">
+<p class="code muted"><span class="dot"></span>Electronic Engineer / Cyber-Physical Systems</p>
+<h1>Axel <span class="acc">Castorena</span><br>Rivera</h1>
+<p class="lead">Electronic Engineer specialized in cyber-physical systems: robotics, circuit design, embedded control and data acquisition. Trained at Instituto Tecnológico de Puebla and TH Köln (KOSPIE-DAAD exchange), with industrial robotics certifications earned at Volkswagen AG. Open to relocation.</p>
+</div>
+<div class="stack"><span class="code muted">// technical_stack</span><div class="code"><span class="acc">robotics</span> = ArtiMinds RPS, Universal Robots e-Series &amp; CB3</div><div class="code"><span class="acc">electronics</span> = Arduino, PLC, LabVIEW, Proteus</div><div class="code"><span class="acc">programming</span> = C, C++, C#, Python, VHDL, HTML, Blueprints (UE)</div><div class="code"><span class="acc">ides</span> = Visual Studio, Visual Studio Code</div><div class="code"><span class="acc">version_control</span> = Git, GitHub, GitLab, Sourcetree, Git LFS</div><div class="code"><span class="acc">engines</span> = Unity, Unreal Engine, URP, Easy FPS Editor</div></div>
 </section>
+<section class="block"><h2>Hardware &amp; robotics</h2><div class="ecards hw"><div class="ecard"><span class="code acc">16th of 82 teams</span><h3>CANSAT 2023: ground station</h3><p>Iberoamerican Satellite Contest. Built the ground station and the data acquisition program that received the can-sized satellite telemetry after launch: speed, altitude, temperature, atmospheric pressure, humidity, acceleration and orientation, and GPS position.</p></div><div class="ecard"><span class="code acc">1st place</span><h3>Sumobot 2025</h3><p>Robotics contest at IEU University, as an external participant. Assembled the robot, wired its circuit and programmed it in Arduino. Fully autonomous sumo robot.</p></div><div class="ecard"><span class="code acc">ROBOTEC 2022</span><h3>Line follower robot</h3><p>Designed the circuit, assembled the robot and programmed its Arduino controller. Fully autonomous line-following robot.</p></div><div class="ecard"><span class="code acc">Innovation contest 2019</span><h3>Preventive safety circuit</h3><p>Circuit design, no code. Motion and fluid-detection sensors trigger a water valve that shuts off when an earthquake or similar disaster is detected, so the system acts by itself and staff can use their time to get to safety.</p></div></div></section>
+<section class="block"><h2>Industry experience</h2><div class="ecards"><div class="ecard"><span class="code acc">Robotics &amp; AI, Wolfsburg, 2024</span><h3>Volkswagen AG</h3><p>Intern in the Robotics &amp; AI department. Certified on ArtiMinds RPS and Universal Robots e-Series &amp; CB3 programming, sponsored by Volkswagen AG.</p><div class="glinks"></div></div><div class="ecard"><span class="code acc">VR, Unreal Engine 5</span><h3>Featlander: VR save &amp; menu systems</h3><p>Programming intern (remote). Adapting a Blueprint save/load, main menu and pause system to a standalone VR game: world-space UMG widgets, Widget Interaction from the motion controllers and Enhanced Input actions for menu clicks.</p><div class="glinks"></div></div></div>
+<div class="ecard wide"><span class="code acc">// software_workflow</span><p>Programming in C, C++, C# and Python, including Arduino controllers, with Visual Studio and Visual Studio Code. Version control with Git, GitHub, GitLab and Sourcetree, using Git LFS for large files. Real-time and VR software in Unity and Unreal Engine, on solo and multidisciplinary team projects.</p></div>
+</section>
+<section class="block cols">
+<div class="col-main"><h2>Education</h2><div class="row"><span class="code acc">2025-2026</span><div><strong>Universidad Europea de Madrid</strong><span>Master&#x27;s in Video Game Design &amp; Development, Madrid</span></div></div><div class="row"><span class="code acc">2023-2024</span><div><strong>Technische Hochschule Köln</strong><span>Exchange program in Electronic Engineering / Cyber-Physical Systems, Cologne</span></div></div><div class="row"><span class="code acc">2018-2024</span><div><strong>Instituto Tecnológico de Puebla</strong><span>Electronic Engineering, specialty in Cyber-Physical Systems, Puebla</span></div></div><div class="row"><span class="code acc">2015-2018</span><div><strong>C.E. Niños Héroes de Chapultepec</strong><span>High School, Exact Sciences, Puebla</span></div></div></div>
+<div class="col-side"><h2>Certifications</h2><div class="row1"><strong>ArtiMinds RPS Software Certification</strong><span>ArtiMinds Robotics, Germany. Sponsored by Volkswagen AG, 2024</span></div><div class="row1"><strong>Universal Robots Certification (e-Series &amp; CB3)</strong><span>Universal Robots, Germany. Sponsored by Volkswagen AG, 2024</span></div><div class="row1"><strong>LabVIEW Software Course</strong><span>National Institute of Astrophysics, Optics &amp; Electronics, México, 2020</span></div>
+<h2 class="gap">Achievements</h2><div class="row1"><strong>Sumobot 2025, IEU University</strong><span>First place</span></div><div class="row1"><strong>CANSAT 2023, Iberoamerican Satellite Contest</strong><span>16th place out of 82 teams</span></div><div class="row1"><strong>KOSPIE-DAAD Exchange Program</strong><span>2023-2024</span></div><div class="row1"><strong>ROBOTEC 2022, Line Tracker Contest</strong><span>Participant</span></div><div class="row1"><strong>Technological Innovation Competition</strong><span>Participant, 2019</span></div></div>
+</section>
+<footer class="contact"><div><span class="code muted">// contact</span><a class="mail" href="mailto:axelcastor2000@hotmail.com">axelcastor2000@hotmail.com</a><span>+52 222 763 7007, Puebla, México</span></div><nav aria-label="Links"><a href="https://github.com/axelcrivera" target="_blank" rel="noopener">GitHub</a><a href="https://axel-castorena-rivera.itch.io/" target="_blank" rel="noopener">itch.io</a><a href="https://www.linkedin.com/in/axel-castorena-rivera/" target="_blank" rel="noopener">LinkedIn</a></nav></footer>
+</div>
+</main>
 
-<!-- FOOTER -->
-<footer>
-  <span>AXEL CASTORENA RIVERA · GAME DESIGNER & ELECTRONIC ENGINEER</span>
-  <span class="blink">▮</span>
-</footer>
-
+<main class="skin skin-pm" data-skin="pm" hidden>
+<div class="blobs" aria-hidden="true"><img src="docs/preview/gdd-claws-and-cue-balls.png" alt=""><img src="docs/preview/goblin-td.png" alt=""><span class="veil"></span></div>
+<div class="wrap">
+<header class="top gl"><strong>Axel Castorena Rivera</strong><nav aria-label="Links"><a href="https://github.com/axelcrivera" target="_blank" rel="noopener">GitHub</a><a href="https://axel-castorena-rivera.itch.io/" target="_blank" rel="noopener">itch.io</a><a href="https://www.linkedin.com/in/axel-castorena-rivera/" target="_blank" rel="noopener">LinkedIn</a><div class="lang" role="group" aria-label="Language"><button type="button" data-lang-set="en" lang="en">EN</button><button type="button" data-lang-set="es" lang="es">ES</button><button type="button" data-lang-set="de" lang="de">DE</button></div><div class="theme" role="group" aria-label="Color theme"><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div></nav></header>
+<div class="focus" role="group" aria-label="Portfolio focus"><button type="button" data-focus="design">Game Design</button><button type="button" data-focus="engineering">Engineering</button><button type="button" data-focus="pm">Project Management</button></div>
+<section class="hero">
+<div class="hero-text">
+<h1>Axel<br>Castorena Rivera</h1>
+<p class="lead"><strong>Associate Project Manager.</strong> <strong>Associate Game Producer.</strong> Robotics &amp; AI project management and game production.</p>
+</div>
+<div class="tiles">
+<div class="gl tile span2"><span class="lbl">Certification</span><strong class="big">Certified Associate in Project Management (CAPM), PMI. In progress</strong></div>
+<div class="gl tile"><span class="lbl">Languages</span><strong>Spanish native, English C1 (TOEFL ITP), German B2 (IIK)</strong></div>
+<div class="gl tile"><span class="lbl">Based in</span><strong>Puebla, México. Open to relocation worldwide</strong></div>
+</div>
+</section>
+<section class="gl vw">
+<div><span class="lbl">Jun 2024 to Dec 2024, Wolfsburg, Germany</span><h2>Volkswagen AG</h2><strong>Intern, Project Management in Robotics &amp; AI</strong></div>
+<ul><li>Supporting the project team in robotics and AI initiatives</li><li>Digitization of content for stakeholder distribution</li><li>Contact with suppliers and project partners</li><li>Monitoring and controlling project progress and financials</li><li>Pre- and post-meeting presentations and documentation</li><li>Workshop organization and scheduling</li><li>Project risk identification, qualification and management</li></ul>
+</section>
+<section class="gl vw prod">
+<div><span class="lbl">Game production</span><h2>Associate Game Producer</h2><strong>Co-producer on four released games</strong><p class="method">Every production ran on scheduled weekly meetings and 1:1 sessions with the team. On the two game jams I added dailies, and also handled the final implementation and the release builds.</p></div>
+<div class="prodlist">
+<div><span class="lbl">Master's final project, Unreal Engine 5</span><h3>Claws &amp; Cue Balls</h3><p>Shown at Guerrilla Game Festival and Japan Weekend Madrid 2026; nominated for Best University Video Game at BIG Bilbao 2026. Coming soon to Steam.</p><div class="glinks"><a href="https://valelizu.itch.io/claws-and-cue-balls" target="_blank" rel="noopener">Play on itch.io ↗</a><a href="https://app.notion.com/p/GAME-DESING-DOCUMENT-CLAWS-CUE-BALLS-2e38a8b95aec80d99140d4b7fba8274d" target="_blank" rel="noopener">GDD ↗</a></div></div>
+<div><span class="lbl">Team project, Unity</span><h3>Goblin TD</h3><p>Co-producer. Weekly meetings and 1:1 sessions, Trello task management, a shared GitHub repository and Git LFS for heavy assets.</p><div class="glinks"><a href="https://valelizu.itch.io/goblin-td" target="_blank" rel="noopener">Play on itch.io ↗</a></div></div>
+<div><span class="lbl">Game jam, Easy FPS Editor</span><h3>El Pacto</h3><p>Co-producer with dailies and 1:1 sessions, plus technical design, technical writing, final implementation and the release build. The most popular game of its game jam.</p><div class="glinks"><a href="https://jaraaracil.itch.io/el-pacto" target="_blank" rel="noopener">Play on itch.io ↗</a><a href="https://app.notion.com/p/42023a93e7cf802c9431d91ae28e88de" target="_blank" rel="noopener">GDD ↗</a></div></div>
+<div><span class="lbl">Game jam, Unity 6.3</span><h3>SubManin</h3><p>Co-producer with dailies and 1:1 sessions, plus final implementation and the release builds. Finalist for best game of its game jam.</p><div class="glinks"><a href="https://solairegwyn.itch.io/sub-manin" target="_blank" rel="noopener">Play on itch.io ↗</a></div></div>
+</div>
+</section>
+<section class="pmgrid">
+<div class="gl tile"><span class="lbl">Toolkit</span><div class="chips"><span class="chip">Trello</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">Sourcetree</span><span class="chip">Git LFS</span><span class="chip">Figma</span></div></div>
+<div class="gl tile"><span class="lbl">Soft skills</span><div class="chips"><span class="chip">Adaptability</span><span class="chip">Teamwork</span><span class="chip">Leadership</span><span class="chip">Project Management</span><span class="chip">Accountability</span></div></div>
+<div class="gl tile"><span class="lbl">Jun to Aug 2019, Maine, USA</span><h3>Kingsley Pines Camp</h3><p>Seasonal housekeeping and maintenance assistant.</p></div>
+<div class="gl tile"><span class="lbl">International</span><p>KOSPIE-DAAD exchange at TH Köln (2023-2024), Volkswagen AG in Wolfsburg, Kingsley Pines Camp in Maine (USA) and a Master's in Madrid.</p></div>
+</section>
+<footer class="contact"><span class="lbl">Get in touch</span><a class="mail" href="mailto:axelcastor2000@hotmail.com">axelcastor2000@hotmail.com</a><div class="cline"><span>+52 222 763 7007, Puebla, México</span><nav aria-label="Links"><a href="https://github.com/axelcrivera" target="_blank" rel="noopener">GitHub</a><a href="https://axel-castorena-rivera.itch.io/" target="_blank" rel="noopener">itch.io</a><a href="https://www.linkedin.com/in/axel-castorena-rivera/" target="_blank" rel="noopener">LinkedIn</a></nav></div></footer>
+</div>
+</main>
 <script>
-  let currentLang = 'en';
+var TR = {"Personnel file": ["Expediente personal", "Personalakte"], "Light": ["Claro", "Hell"], "Dark": ["Oscuro", "Dunkel"], "Game Design": ["Diseño de Juegos", "Spieledesign"], "Engineering": ["Ingeniería", "Ingenieurwesen"], "Project Management": ["Gestión de Proyectos", "Projektmanagement"], "Game Designer & Developer": ["Game Designer & Developer", "Game Designer & Developer"], "Game Designer with hands-on expertise across the full development pipeline, from design documentation and level design to engine implementation, UX/UI and gameplay prototyping.": ["Game Designer con experiencia práctica en todo el proceso de desarrollo, desde la documentación de diseño y el diseño de niveles hasta la implementación en motor, UX/UI y el prototipado de gameplay.", "Game Designer mit praktischer Erfahrung in der gesamten Entwicklungspipeline, von Designdokumentation und Level Design bis zur Engine-Implementierung, UX/UI und Gameplay-Prototyping."], "Currently": ["Actualmente", "Aktuell"], "Master's in Video Game Design & Development, Universidad Europea de Madrid (2025-2026)": ["Máster en Diseño y Desarrollo de Videojuegos, Universidad Europea de Madrid (2025-2026)", "Master in Videospieldesign & -entwicklung, Universidad Europea de Madrid (2025-2026)"], "Based in": ["Ubicación", "Standort"], "Puebla, México.": ["Puebla, México.", "Puebla, Mexiko."], "Open to relocation worldwide": ["Disponible para reubicarme en cualquier país", "Weltweit umzugsbereit"], "Languages": ["Idiomas", "Sprachen"], "Spanish (native), English (C1, TOEFL ITP), German (B2, IIK)": ["Español (nativo), inglés (C1, TOEFL ITP), alemán (B2, IIK)", "Spanisch (Muttersprache), Englisch (C1, TOEFL ITP), Deutsch (B2, IIK)"], "Fig. 01": ["Fig. 01", "Abb. 01"], "Claws & Cue Balls, UE5, Master's final project": ["Claws & Cue Balls, UE5, Trabajo Final de Máster", "Claws & Cue Balls, UE5, Masterarbeit"], "Featured": ["Destacado", "Highlight"], "↑ shown at Guerrilla Game Festival 2026": ["↑ presentado en el Guerrilla Game Festival 2026", "↑ gezeigt beim Guerrilla Game Festival 2026"], "Published games": ["Juegos publicados", "Veröffentlichte Spiele"], "Game 01, TFM": ["Juego 01, TFM", "Spiel 01, Masterarbeit"], "Unreal Engine, billiards roguelite": ["Unreal Engine, roguelite de billar", "Unreal Engine, Billard-Roguelite"], "Control a cat on a pool table where every shot is a tactical decision. Master the English (spin) system to control the cue ball and clear enemies before they overrun the table.": ["Controla a un gato sobre una mesa de billar donde cada tiro es una decisión táctica. Domina el efecto de la bola blanca para controlarla y eliminar a los enemigos antes de que invadan la mesa.", "Steuere eine Katze auf einem Billardtisch, auf dem jeder Stoß eine taktische Entscheidung ist. Beherrsche den Effet, um die weiße Kugel zu kontrollieren und die Gegner zu besiegen, bevor sie den Tisch überrennen."], "Play on itch.io ↗": ["Jugar en itch.io ↗", "Auf itch.io spielen ↗"], "Game 02": ["Juego 02", "Spiel 02"], "Unity, tower defense": ["Unity, tower defense", "Unity, Tower Defense"], "Goblins are your most valuable resource: assign them to gather, build and defend. Balance your economy, expand your population and survive increasingly dangerous waves.": ["Los goblins son tu recurso más valioso: asígnalos a recolectar, construir y defender. Equilibra tu economía, haz crecer tu población y sobrevive a oleadas cada vez más peligrosas.", "Goblins sind deine wertvollste Ressource: Teile sie zum Sammeln, Bauen und Verteidigen ein. Halte deine Wirtschaft im Gleichgewicht, vergrößere deine Bevölkerung und überlebe immer gefährlichere Wellen."], "Game 03, game jam": ["Juego 03, game jam", "Spiel 03, Game Jam"], "Easy FPS Editor, 2.5D stealth": ["Easy FPS Editor, sigilo 2.5D", "Easy FPS Editor, 2.5D-Stealth"], "A raycasting stealth game and the most popular game of its game jam. My role: gameplay programming, technical design and technical writing.": ["Un juego de sigilo con raycasting y el más popular de su game jam. Mi rol: programación de gameplay, diseño técnico y redacción técnica.", "Ein Stealth-Spiel mit Raycasting und das beliebteste Spiel seiner Game Jam. Meine Rolle: Gameplay-Programmierung, technisches Design und technische Dokumentation."], "Game 04, game jam": ["Juego 04, game jam", "Spiel 04, Game Jam"], "Unity 6.3, arcade": ["Unity 6.3, arcade", "Unity 6.3, Arcade"], "Pilot a submarine with the mouse alone through checkpoint rings, dodging bombs against the clock. Finalist for best game of its game jam.": ["Pilotea un submarino solo con el ratón a través de aros de control, esquivando bombas contra el reloj. Finalista a mejor juego de su game jam.", "Steuere ein U-Boot nur mit der Maus durch Checkpoint-Ringe und weiche dabei gegen die Zeit Bomben aus. Finalist für das beste Spiel seiner Game Jam."], "Master's specializations": ["Especializaciones del máster", "Master-Spezialisierungen"], "UE Madrid, 2025-2026": ["UE Madrid, 2025-2026", "UE Madrid, 2025-2026"], "Developed throughout the Master's in Video Game Design & Development. Each area is hands-on, project-based work applied to real game productions.": ["Desarrolladas a lo largo del Máster en Diseño y Desarrollo de Videojuegos. Cada área es trabajo práctico por proyectos, aplicado a producciones de juegos reales.", "Erarbeitet im Master in Videospieldesign & -entwicklung. Jeder Bereich ist praxisnahe Projektarbeit, angewendet auf echte Spielproduktionen."], "Design Theory": ["Teoría del Diseño", "Designtheorie"], "Level Design": ["Diseño de Niveles", "Level Design"], "UX & Interfaces": ["UX e Interfaces", "UX & Interfaces"], "F2P & Mobile": ["F2P y Móvil", "F2P & Mobil"], "Gameplay & Proto": ["Gameplay y Prototipos", "Gameplay & Prototyping"], "Documentation, methodology, communication": ["Documentación, metodología, comunicación", "Dokumentation, Methodik, Kommunikation"], "Mastery of the complete game design documentation pipeline, from the high-concept One Pager to the comprehensive Game Design Document. The One Pager captures the essence of the concept with clarity and focus; the Ten Pager structures the creative vision and core mechanics in detail; full GDDs cover systems, economy, progression and tone; and Level Design Documents map every spatial and interaction blueprint. Flow diagrams chart system logic, player decision trees and state transitions. Every deliverable is built to communicate vision to teams, stakeholders and production pipelines.": ["Dominio de todo el proceso de documentación de diseño, desde el One Pager de alto concepto hasta el Game Design Document completo. El One Pager captura la esencia del concepto con claridad y enfoque; el Ten Pager estructura en detalle la visión creativa y las mecánicas principales; los GDD completos abarcan sistemas, economía, progresión y tono; y los Level Design Documents trazan cada plano espacial y de interacción. Los diagramas de flujo muestran la lógica de los sistemas, los árboles de decisión del jugador y las transiciones de estado. Cada entregable está pensado para comunicar la visión a equipos, interesados y flujos de producción.", "Beherrschung der gesamten Designdokumentation, vom High-Concept-One-Pager bis zum umfassenden Game Design Document. Der One Pager fängt den Kern des Konzepts klar und fokussiert ein; der Ten Pager strukturiert die kreative Vision und die Kernmechaniken im Detail; vollständige GDDs decken Systeme, Wirtschaft, Progression und Ton ab; Level Design Documents legen jeden räumlichen und interaktiven Bauplan fest. Flussdiagramme bilden Systemlogik, Entscheidungsbäume der Spieler und Zustandsübergänge ab. Jedes Dokument ist darauf ausgelegt, die Vision an Teams, Stakeholder und Produktionsabläufe zu vermitteln."], "Flow Diagrams": ["Diagramas de Flujo", "Flussdiagramme"], "Systems Design": ["Diseño de Sistemas", "Systemdesign"], "Game Economy": ["Economía de Juego", "Spielwirtschaft"], "Progression Design": ["Diseño de Progresión", "Progressionsdesign"], "Tower Defense / Musical, PC, Mega Games": ["Tower Defense / Musical, PC, Mega Games", "Tower Defense / Musical, PC, Mega Games"], "View document ↗": ["Ver documento ↗", "Dokument öffnen ↗"], "Roguelite RPG, pixel art, Quantum Purrticles Games": ["RPG roguelite, pixel art, Quantum Purrticles Games", "Roguelite-RPG, Pixel Art, Quantum Purrticles Games"], "Core loop analysis": ["Análisis de core loop", "Core-Loop-Analyse"], "Replayable and compulsion loop, Lovell framework": ["Bucle de rejugabilidad y de compulsión, marco de Lovell", "Wiederspielbarkeits- und Compulsion-Loop, Lovell-Framework"], "Game Design Document, TFM": ["Game Design Document, TFM", "Game Design Document, Masterarbeit"], "Billiards roguelite in Unreal Engine, Master's final project": ["Roguelite de billar en Unreal Engine, Trabajo Final de Máster", "Billard-Roguelite in Unreal Engine, Masterarbeit"], "View GDD ↗": ["Ver GDD ↗", "GDD öffnen ↗"], "2D, 3D, layout, blockout, atmosphere": ["2D, 3D, layout, blockout, ambientación", "2D, 3D, Layout, Blockout, Atmosphäre"], "End-to-end level design for 2D and 3D environments, from initial layout sketches through engine blockouts to full atmospheric dressing. Spatial iteration with POV testing and dimensional calibration so the player experience reads as intended. Moodboards set the visual and emotional tone before production begins, and beat charts map gameplay intensity and pacing across every location.": ["Diseño de niveles completo para entornos 2D y 3D, desde los primeros bocetos de layout y el blockout en motor hasta la ambientación final. Iteración espacial con pruebas de POV y calibración de dimensiones para que la experiencia del jugador se lea como se pretende. Los moodboards fijan el tono visual y emocional antes de producir, y los beat charts trazan la intensidad y el ritmo del gameplay en cada zona.", "Level Design von Anfang bis Ende für 2D- und 3D-Umgebungen, von ersten Layout-Skizzen über Engine-Blockouts bis zur vollständigen atmosphärischen Ausstattung. Räumliche Iteration mit POV-Tests und Dimensionskalibrierung, damit das Spielerlebnis wie beabsichtigt wirkt. Moodboards legen den visuellen und emotionalen Ton vor der Produktion fest, Beat Charts bilden Intensität und Tempo des Gameplays an jedem Ort ab."], "2D Level Design": ["Diseño de Niveles 2D", "2D Level Design"], "3D Level Design": ["Diseño de Niveles 3D", "3D Level Design"], "POV Testing": ["Pruebas de POV", "POV-Tests"], "Pacing Design": ["Diseño de Ritmo", "Pacing-Design"], "Atmosphere & Dressing": ["Ambientación", "Atmosphäre & Ausstattung"], "Level Layout": ["Layout del Nivel", "Level-Layout"], "Initial layout design and spatial planning for the level.": ["Diseño de layout inicial y planificación espacial del nivel.", "Erstes Layout-Design und räumliche Planung des Levels."], "Blockout / whitebox": ["Blockout / whitebox", "Blockout / Whitebox"], "Engine blockout stage: dimensional calibration and POV testing.": ["Etapa de blockout en motor: calibración de dimensiones y pruebas de POV.", "Engine-Blockout-Phase: Dimensionskalibrierung und POV-Tests."], "Iteration and feedback": ["Iteración y feedback", "Iteration und Feedback"], "Changes from Feedback": ["Cambios por Feedback", "Änderungen durch Feedback"], "Level revisions based on QA sessions and playtesting feedback.": ["Revisiones del nivel basadas en sesiones de QA y feedback de playtesting.", "Level-Überarbeitungen auf Basis von QA-Sessions und Playtesting-Feedback."], "Final dressing": ["Vestido final", "Finale Ausstattung"], "Final Level Dressing": ["Vestido Final del Nivel", "Finale Level-Ausstattung"], "Atmospheric dressing and final visual pass of the level.": ["Vestido atmosférico y pasada visual final del nivel.", "Atmosphärische Ausstattung und finaler visueller Durchgang des Levels."], "Menus, HUD, flow, Figma, leitmotiv": ["Menús, HUD, flujo, Figma, leitmotiv", "Menüs, HUD, Flow, Figma, Leitmotiv"], "Full-spectrum UI/UX for games, covering every screen that defines the player journey before, during and after gameplay. Menus, HUDs and transitions built on a cohesive leitmotiv that aligns audio, typography, color and visual language with the game's identity and audience. Screen-flow prototyping in Figma, including multi-resolution design for different platforms.": ["UI/UX integral para videojuegos, que cubre cada pantalla del recorrido del jugador antes, durante y después del gameplay. Menús, HUD y transiciones construidos sobre un leitmotiv coherente que alinea audio, tipografía, color y lenguaje visual con la identidad del juego y su público. Prototipado del flujo de pantallas en Figma, con diseño multirresolución para distintas plataformas.", "Umfassendes UI/UX für Spiele, das jeden Bildschirm der Spielerreise vor, während und nach dem Gameplay abdeckt. Menüs, HUDs und Übergänge auf Basis eines stimmigen Leitmotivs, das Audio, Typografie, Farbe und Bildsprache mit der Identität des Spiels und seinem Publikum in Einklang bringt. Screen-Flow-Prototyping in Figma, inklusive Multi-Resolution-Design für verschiedene Plattformen."], "HUD Design": ["Diseño de HUD", "HUD-Design"], "Menu Systems": ["Sistemas de Menú", "Menüsysteme"], "Screen Flow": ["Flujo de Pantallas", "Screen Flow"], "Multi-resolution": ["Multirresolución", "Multi-Auflösung"], "Typography": ["Tipografía", "Typografie"], "Audio UX": ["UX de Audio", "Audio-UX"], "UX/UI analysis": ["Análisis UX/UI", "UX/UI-Analyse"], "Standards, Conventions & UX/UI Examples": ["Estándares, Convenciones y Ejemplos de UX/UI", "Standards, Konventionen & UX/UI-Beispiele"], "Two-part analysis: written report and presentation deck.": ["Análisis en dos partes: informe escrito y presentación.", "Zweiteilige Analyse: schriftlicher Bericht und Präsentation."], "Report (PDF) ↗": ["Informe (PDF) ↗", "Bericht (PDF) ↗"], "Slides (PDF) ↗": ["Diapositivas (PDF) ↗", "Folien (PDF) ↗"], "Figma UI prototype": ["Prototipo de UI en Figma", "UI-Prototyp in Figma"], "Puzzle Party: UI Design": ["Puzzle Party: Diseño de UI", "Puzzle Party: UI-Design"], "Screen-flow prototype and UI implementation, with Figma file and gameplay video.": ["Prototipo del flujo de pantallas e implementación de UI, con archivo de Figma y video de gameplay.", "Screen-Flow-Prototyp und UI-Implementierung, mit Figma-Datei und Gameplay-Video."], "Screen flow": ["Flujo de pantallas", "Screen Flow"], "Puzzle Party: Screen Flow": ["Puzzle Party: Flujo de Pantallas", "Puzzle Party: Screen Flow"], "Full screen-flow documentation and Figma prototype.": ["Documentación completa del flujo de pantallas y prototipo en Figma.", "Vollständige Screen-Flow-Dokumentation und Figma-Prototyp."], "Retention, economy, social mechanics, KPIs": ["Retención, economía, mecánicas sociales, KPI", "Retention, Wirtschaft, soziale Mechaniken, KPIs"], "Design systems behind mobile, multiplayer and Free-to-Play games: retention loops, social mechanics and in-game economies built for long-term engagement. Fluent in F2P KPIs (DAU, MAU, ARPU, LTV, churn rate) and in designing features with those metrics at the centre, with applied analysis of market-leading titles.": ["Sistemas de diseño detrás de los juegos móviles, multijugador y Free-to-Play: bucles de retención, mecánicas sociales y economías internas pensadas para el compromiso a largo plazo. Dominio de los KPI de F2P (DAU, MAU, ARPU, LTV, tasa de abandono) y del diseño de funcionalidades con esas métricas en el centro, con análisis aplicado de títulos líderes del mercado.", "Designsysteme hinter Mobile-, Multiplayer- und Free-to-Play-Spielen: Retention-Loops, soziale Mechaniken und Ingame-Wirtschaften für langfristige Bindung. Sicher im Umgang mit F2P-KPIs (DAU, MAU, ARPU, LTV, Churn Rate) und im Design von Features mit diesen Kennzahlen im Mittelpunkt, mit angewandter Analyse marktführender Titel."], "Retention Design": ["Diseño de Retención", "Retention-Design"], "Social Mechanics": ["Mecánicas Sociales", "Soziale Mechaniken"], "KPI Design": ["Diseño de KPI", "KPI-Design"], "Onboarding Flow": ["Flujo de Onboarding", "Onboarding-Flow"], "Monetization": ["Monetización", "Monetarisierung"], "Mobile Design": ["Diseño Móvil", "Mobile-Design"], "Comparative analysis": ["Análisis comparativo", "Vergleichsanalyse"], "Casual vs. Hardcore Design": ["Diseño Casual vs. Hardcore", "Casual- vs. Hardcore-Design"], "Echo Point Nova and Ghostrunner: shared movement loops, radically different player experiences.": ["Echo Point Nova y Ghostrunner: bucles de movimiento compartidos, experiencias de juego radicalmente distintas.", "Echo Point Nova und Ghostrunner: gemeinsame Bewegungs-Loops, radikal unterschiedliche Spielerlebnisse."], "F2P analysis": ["Análisis F2P", "F2P-Analyse"], "Brawl Stars: F2P Analysis": ["Brawl Stars: Análisis F2P", "Brawl Stars: F2P-Analyse"], "Retention mechanics, social systems, monetization model and KPI structure.": ["Mecánicas de retención, sistemas sociales, modelo de monetización y estructura de KPI.", "Retention-Mechaniken, soziale Systeme, Monetarisierungsmodell und KPI-Struktur."], "Feature documentation": ["Documentación de funcionalidad", "Feature-Dokumentation"], "Feature proposal targeting ARPPU growth, with rules, cost tables, UI spec and 10 KPIs.": ["Propuesta de funcionalidad orientada a aumentar el ARPPU, con reglas, tablas de costos, especificación de UI y 10 KPI.", "Feature-Vorschlag zur Steigerung des ARPPU, mit Regeln, Kostentabellen, UI-Spezifikation und 10 KPIs."], "Blueprints, AI, combat, animation, cameras": ["Blueprints, IA, combate, animación, cámaras", "Blueprints, KI, Kampf, Animation, Kameras"], "Gameplay implementation with Unreal Engine Blueprints, building systems where multiple game elements interact in real time. Character animation pipelines, combat with combos and input-mapped actions (jump, crouch, sprint, attack, dodge, dance), isometric, first- and third-person cameras, and NavMesh-driven enemy AI. All approaches transfer to Unity.": ["Implementación de gameplay con Blueprints de Unreal Engine, creando sistemas donde varios elementos del juego interactúan en tiempo real. Flujos de animación de personajes, combate con combos y acciones asignadas a controles (saltar, agacharse, correr, atacar, esquivar, bailar), cámaras isométrica, en primera y en tercera persona, e IA enemiga con NavMesh. Todos los enfoques son aplicables en Unity.", "Gameplay-Implementierung mit Unreal-Engine-Blueprints: Systeme, in denen mehrere Spielelemente in Echtzeit interagieren. Charakteranimations-Pipelines, Kampf mit Combos und belegten Aktionen (Springen, Ducken, Sprinten, Angreifen, Ausweichen, Tanzen), isometrische, Ego- und Third-Person-Kameras sowie Gegner-KI mit NavMesh. Alle Ansätze lassen sich auf Unity übertragen."], "Character Animation": ["Animación de Personajes", "Charakteranimation"], "Combat Systems": ["Sistemas de Combate", "Kampfsysteme"], "Input Mapping": ["Mapeo de Controles", "Input Mapping"], "Isometric Camera": ["Cámara Isométrica", "Isometrische Kamera"], "FPS / TPS Camera": ["Cámara FPS / TPS", "FPS-/TPS-Kamera"], "NavMesh AI": ["IA con NavMesh", "NavMesh-KI"], "Combo Systems": ["Sistemas de Combos", "Combo-Systeme"], "Rapid Prototyping": ["Prototipado Rápido", "Rapid Prototyping"], "QA Session Design": ["Diseño de Sesiones de QA", "Design von QA-Sessions"], "Unity 2D platformer": ["Plataformas 2D en Unity", "2D-Platformer in Unity"], "2D Platformer Prototype": ["Prototipo de Plataformas 2D", "2D-Platformer-Prototyp"], "Prototype exploring 2D platformer mechanics and feature integration.": ["Prototipo que explora mecánicas de plataformas 2D e integración de funcionalidades.", "Prototyp zur Erkundung von 2D-Platformer-Mechaniken und Feature-Integration."], "Also on file": ["También en el expediente", "Außerdem in der Akte"], "Festival, 2026": ["Festival, 2026", "Festival, 2026"], "Indie video game convention, showcasing Claws & Cue Balls.": ["Convención de videojuegos indie, presentando Claws & Cue Balls.", "Indie-Videospielmesse, mit Claws & Cue Balls als Aussteller."], "Course, 2022": ["Curso, 2022", "Kurs, 2022"], "Video Game Design & Development": ["Diseño y Desarrollo de Videojuegos", "Videospieldesign & -entwicklung"], "EBAC, México.": ["EBAC, México.", "EBAC, Mexiko."], "Contact": ["Contacto", "Kontakt"], "+52 222 763 7007, Puebla, México": ["+52 222 763 7007, Puebla, México", "+52 222 763 7007, Puebla, Mexiko"], "Electronic Engineer / Game Developer": ["Ingeniero Electrónico / Desarrollador de Videojuegos", "Elektroingenieur / Spieleentwickler"], "Cyber-physical systems specialist with engine implementation experience in Unreal, Unity and Easy FPS Editor. Trained at Instituto Tecnológico de Puebla and TH Köln (KOSPIE-DAAD exchange). Open to relocation.": ["Especialista en sistemas ciberfísicos con experiencia de implementación en Unreal, Unity y Easy FPS Editor. Formado en el Instituto Tecnológico de Puebla y en la TH Köln (intercambio KOSPIE-DAAD). Disponible para reubicarme.", "Spezialist für cyber-physische Systeme mit Implementierungserfahrung in Unreal, Unity und Easy FPS Editor. Ausgebildet am Instituto Tecnológico de Puebla und an der TH Köln (KOSPIE-DAAD-Austausch). Umzugsbereit."], "Experience & game tech": ["Experiencia y tecnología de juegos", "Erfahrung & Spieletechnik"], "Featlander: VR save & menu systems": ["Featlander: sistemas de guardado y menús en VR", "Featlander: Speicher- und Menüsysteme in VR"], "Programming intern (remote). Adapting a Blueprint save/load, main menu and pause system to a standalone VR game: world-space UMG widgets, Widget Interaction from the motion controllers and Enhanced Input actions for menu clicks.": ["Practicante de programación (remoto). Adaptación a un juego VR standalone de un sistema de guardado y carga, menú principal y pausa hecho con Blueprints: widgets UMG en world space, Widget Interaction desde los controles de movimiento y acciones de Enhanced Input para los clics del menú.", "Programmierpraktikant (remote). Anpassung eines Blueprint-Systems für Speichern/Laden, Hauptmenü und Pause an ein Standalone-VR-Spiel: UMG-Widgets im World Space, Widget Interaction über die Motion Controller und Enhanced-Input-Aktionen für Menüklicks."], "Gameplay programming, technical design and technical writing for a raycasting stealth game. The most popular game of its game jam.": ["Programación de gameplay, diseño técnico y redacción técnica para un juego de sigilo con raycasting. El juego más popular de su game jam.", "Gameplay-Programmierung, technisches Design und technische Dokumentation für ein Stealth-Spiel mit Raycasting. Das beliebteste Spiel seiner Game Jam."], "Mouse-only submarine controls, checkpoint rings, collisions with bounce-back, HUD and a WebGL build for itch.io. Game jam finalist for best game.": ["Controles del submarino solo con ratón, aros de control, colisiones con rebote, HUD y una build WebGL para itch.io. Finalista a mejor juego de la game jam.", "U-Boot-Steuerung nur mit der Maus, Checkpoint-Ringe, Kollisionen mit Rückstoß, HUD und ein WebGL-Build für itch.io. Finalist für das beste Spiel der Game Jam."], "Unity, team project": ["Unity, proyecto en equipo", "Unity, Teamprojekt"], "Tower defense built in Unity with GitHub collaboration, Git LFS for heavy assets and Trello for task management.": ["Tower defense desarrollado en Unity con colaboración en GitHub, Git LFS para assets pesados y Trello para la gestión de tareas.", "Tower Defense in Unity, mit Zusammenarbeit über GitHub, Git LFS für große Assets und Trello für das Aufgabenmanagement."], "Production-level command of Unity and Unreal Engine: integrating features, scripting gameplay systems and managing full project pipelines. Collaborative development through GitLab, GitHub and Sourcetree with Git LFS for heavy assets, and Trello for planning. Effective as a solo developer and in multidisciplinary teams on shared repositories.": ["Dominio de Unity y Unreal Engine a nivel de producción: integración de funcionalidades, programación de sistemas de gameplay y gestión de proyectos completos. Desarrollo colaborativo con GitLab, GitHub y Sourcetree, Git LFS para assets pesados y Trello para la planificación. Eficaz como desarrollador individual y en equipos multidisciplinarios con repositorios compartidos.", "Sicherer Umgang mit Unity und Unreal Engine auf Produktionsniveau: Features integrieren, Gameplay-Systeme skripten und komplette Projektpipelines verwalten. Gemeinsame Entwicklung mit GitLab, GitHub und Sourcetree, Git LFS für große Assets und Trello für die Planung. Effektiv als Einzelentwickler und in multidisziplinären Teams mit gemeinsamen Repositories."], "Education": ["Formación", "Ausbildung"], "Master's in Video Game Design & Development, Madrid": ["Máster en Diseño y Desarrollo de Videojuegos, Madrid", "Master in Videospieldesign & -entwicklung, Madrid"], "Exchange program in Electronic Engineering / Cyber-Physical Systems, Cologne": ["Programa de intercambio en Ingeniería Electrónica / Sistemas Ciberfísicos, Colonia", "Austauschprogramm in Elektrotechnik / Cyber-Physische Systeme, Köln"], "Electronic Engineering, specialty in Cyber-Physical Systems, Puebla": ["Ingeniería Electrónica, especialidad en Sistemas Ciberfísicos, Puebla", "Elektrotechnik, Schwerpunkt Cyber-Physische Systeme, Puebla"], "High School, Exact Sciences, Puebla": ["Preparatoria, Ciencias Exactas, Puebla", "Gymnasium, Exakte Wissenschaften, Puebla"], "Certifications": ["Certificaciones", "Zertifizierungen"], "ArtiMinds RPS Software Certification": ["Certificación en el software ArtiMinds RPS", "Zertifizierung ArtiMinds RPS Software"], "ArtiMinds Robotics, Germany. Sponsored by Volkswagen AG, 2024": ["ArtiMinds Robotics, Alemania. Patrocinado por Volkswagen AG, 2024", "ArtiMinds Robotics, Deutschland. Gefördert von der Volkswagen AG, 2024"], "Universal Robots Certification (e-Series & CB3)": ["Certificación Universal Robots (e-Series y CB3)", "Universal-Robots-Zertifizierung (e-Series & CB3)"], "Universal Robots, Germany. Sponsored by Volkswagen AG, 2024": ["Universal Robots, Alemania. Patrocinado por Volkswagen AG, 2024", "Universal Robots, Deutschland. Gefördert von der Volkswagen AG, 2024"], "LabVIEW Software Course": ["Curso del software LabVIEW", "LabVIEW-Softwarekurs"], "National Institute of Astrophysics, Optics & Electronics, México, 2020": ["Instituto Nacional de Astrofísica, Óptica y Electrónica, México, 2020", "Nationales Institut für Astrophysik, Optik & Elektronik, Mexiko, 2020"], "Achievements": ["Logros", "Erfolge"], "CANSAT 2023, Iberoamerican Satellite Contest": ["CANSAT 2023, Concurso Iberoamericano de Satélites", "CANSAT 2023, Iberoamerikanischer Satellitenwettbewerb"], "21st place out of 82 teams": ["Lugar 21 de 82 equipos", "Platz 21 von 82 Teams"], "KOSPIE-DAAD Exchange Program": ["Programa de intercambio KOSPIE-DAAD", "KOSPIE-DAAD-Austauschprogramm"], "ROBOTEC 2022, Line Tracker Contest": ["ROBOTEC 2022, Concurso de Seguidor de Línea", "ROBOTEC 2022, Linienfolger-Wettbewerb"], "Participant": ["Participante", "Teilnehmer"], "Technological Innovation Competition": ["Concurso de Innovación Tecnológica", "Wettbewerb für technologische Innovation"], "Participant, 2019": ["Participante, 2019", "Teilnehmer, 2019"], "// contact": ["// contacto", "// kontakt"], "Associate Project Manager.": ["Associate Project Manager.", "Associate Project Manager."], "Robotics & AI project management.": ["Gestión de proyectos de robótica e IA.", "Projektmanagement für Robotik & KI."], "Certification": ["Certificación", "Zertifizierung"], "Certified Associate in Project Management (CAPM), PMI. In progress": ["Certified Associate in Project Management (CAPM), PMI. En curso", "Certified Associate in Project Management (CAPM), PMI. In Bearbeitung"], "Spanish native, English C1 (TOEFL ITP), German B2 (IIK)": ["Español nativo, inglés C1 (TOEFL ITP), alemán B2 (IIK)", "Spanisch Muttersprache, Englisch C1 (TOEFL ITP), Deutsch B2 (IIK)"], "Puebla, México. Open to relocation worldwide": ["Puebla, México. Disponible para reubicarme en cualquier país", "Puebla, Mexiko. Weltweit umzugsbereit"], "Jun 2024 to Dec 2024, Wolfsburg, Germany": ["Jun 2024 a dic 2024, Wolfsburgo, Alemania", "Jun 2024 bis Dez 2024, Wolfsburg, Deutschland"], "Intern, Project Management in Robotics & AI": ["Practicante, Gestión de Proyectos de Robótica e IA", "Praktikant, Projektmanagement Robotik & KI"], "Supporting the project team in robotics and AI initiatives": ["Apoyo al equipo de proyecto en iniciativas de robótica e IA", "Unterstützung des Projektteams bei Robotik- und KI-Initiativen"], "Digitization of content for stakeholder distribution": ["Digitalización de contenido para su distribución a los interesados", "Digitalisierung von Inhalten für Stakeholder"], "Contact with suppliers and project partners": ["Contacto con proveedores y socios del proyecto", "Kontakt zu Lieferanten und Projektpartnern"], "Monitoring and controlling project progress and financials": ["Seguimiento y control del avance y las finanzas del proyecto", "Überwachung und Steuerung von Projektfortschritt und Finanzen"], "Pre- and post-meeting presentations and documentation": ["Presentaciones y documentación antes y después de reuniones", "Präsentationen und Dokumentation vor und nach Meetings"], "Workshop organization and scheduling": ["Organización y programación de talleres", "Organisation und Planung von Workshops"], "Project risk identification, qualification and management": ["Identificación, calificación y gestión de riesgos del proyecto", "Identifikation, Bewertung und Management von Projektrisiken"], "Team production, Unity": ["Producción en equipo, Unity", "Teamproduktion, Unity"], "Team project planned with Trello task management, a shared GitHub repository and Git LFS for heavy assets.": ["Proyecto en equipo planificado con Trello para la gestión de tareas, un repositorio compartido en GitHub y Git LFS para assets pesados.", "Teamprojekt, geplant mit Trello für das Aufgabenmanagement, einem gemeinsamen GitHub-Repository und Git LFS für große Assets."], "Team production, game jam": ["Producción en equipo, game jam", "Teamproduktion, Game Jam"], "Technical design and technical writing for the team; the most popular game of its game jam.": ["Diseño técnico y redacción técnica para el equipo; el juego más popular de su game jam.", "Technisches Design und technische Dokumentation für das Team; das beliebteste Spiel seiner Game Jam."], "Jun to Aug 2019, Maine, USA": ["Jun a ago 2019, Maine, EE. UU.", "Jun bis Aug 2019, Maine, USA"], "Seasonal housekeeping and maintenance assistant.": ["Asistente temporal de limpieza y mantenimiento.", "Saisonaler Hausmeister- und Wartungsassistent."], "Toolkit": ["Herramientas", "Werkzeuge"], "Soft skills": ["Habilidades blandas", "Soziale Kompetenzen"], "Adaptability": ["Adaptabilidad", "Anpassungsfähigkeit"], "Teamwork": ["Trabajo en equipo", "Teamarbeit"], "Leadership": ["Liderazgo", "Führung"], "Accountability": ["Responsabilidad", "Verantwortungsbewusstsein"], "International": ["Internacional", "International"], "KOSPIE-DAAD exchange at TH Köln (2023-2024), Volkswagen AG in Wolfsburg, Kingsley Pines Camp in Maine (USA) and a Master's in Madrid.": ["Intercambio KOSPIE-DAAD en la TH Köln (2023-2024), Volkswagen AG en Wolfsburgo, Kingsley Pines Camp en Maine (EE. UU.) y un máster en Madrid.", "KOSPIE-DAAD-Austausch an der TH Köln (2023-2024), Volkswagen AG in Wolfsburg, Kingsley Pines Camp in Maine (USA) und ein Master in Madrid."], "Get in touch": ["Hablemos", "Kontakt aufnehmen"], "Links": ["Enlaces", "Links"], "Color theme": ["Tema de color", "Farbschema"], "Portfolio focus": ["Enfoque del portafolio", "Portfolio-Schwerpunkt"], "Specialization": ["Especialización", "Spezialisierung"], "Language": ["Idioma", "Sprache"], "Coming soon to Steam": ["Próximamente en Steam", "Bald auf Steam"], "↑ Guerrilla Game Festival, Japan Weekend Madrid and BIG Bilbao 2026": ["↑ Guerrilla Game Festival, Japan Weekend Madrid y BIG Bilbao 2026", "↑ Guerrilla Game Festival, Japan Weekend Madrid und BIG Bilbao 2026"], "Control a cat on a pool table where every shot is a tactical decision. Master the English (spin) system to control the cue ball and clear enemies before they overrun the table. Nominated for Best University Video Game at BIG Bilbao 2026. Coming soon to Steam.": ["Controla a un gato sobre una mesa de billar donde cada tiro es una decisión táctica. Domina el efecto de la bola blanca para controlarla y eliminar a los enemigos antes de que invadan la mesa. Nominado a Mejor Videojuego Universitario en BIG Bilbao 2026. Próximamente en Steam.", "Steuere eine Katze auf einem Billardtisch, auf dem jeder Stoß eine taktische Entscheidung ist. Beherrsche den Effet, um die weiße Kugel zu kontrollieren und die Gegner zu besiegen, bevor sie den Tisch überrennen. Nominiert als bestes Hochschul-Videospiel beim BIG Bilbao 2026. Bald auf Steam."], "Engines & Tools": ["Motores y Herramientas", "Engines & Tools"], "Unity, Unreal, version control, team workflow": ["Unity, Unreal, control de versiones, trabajo en equipo", "Unity, Unreal, Versionskontrolle, Team-Workflow"], "Production-level command of Unity and Unreal Engine: integrating complex features, scripting gameplay systems and managing full project pipelines. Collaborative development through GitLab, GitHub and Sourcetree with Git LFS for heavy asset management. Project planning and task distribution via Trello. Effective as a solo developer and within multidisciplinary teams across shared repositories.": ["Dominio de Unity y Unreal Engine a nivel de producción: integración de funcionalidades complejas, programación de sistemas de gameplay y gestión de proyectos completos. Desarrollo colaborativo con GitLab, GitHub y Sourcetree, con Git LFS para assets pesados. Planificación y reparto de tareas con Trello. Eficaz como desarrollador individual y en equipos multidisciplinarios con repositorios compartidos.", "Sicherer Umgang mit Unity und Unreal Engine auf Produktionsniveau: komplexe Features integrieren, Gameplay-Systeme skripten und komplette Projektpipelines verwalten. Gemeinsame Entwicklung mit GitLab, GitHub und Sourcetree, mit Git LFS für große Assets. Projektplanung und Aufgabenverteilung über Trello. Effektiv als Einzelentwickler und in multidisziplinären Teams mit gemeinsamen Repositories."], "Feature Integration": ["Integración de Funcionalidades", "Feature-Integration"], "Team Collaboration": ["Colaboración en Equipo", "Teamzusammenarbeit"], "Built with Unity using GitHub collaboration, Git LFS and Trello for task management.": ["Desarrollado en Unity con colaboración en GitHub, Git LFS y Trello para la gestión de tareas.", "In Unity entwickelt, mit Zusammenarbeit über GitHub, Git LFS und Trello für das Aufgabenmanagement."], "Unity, 2D platformer": ["Unity, plataformas 2D", "Unity, 2D-Platformer"], "Prototype built in Unity exploring 2D platformer mechanics and feature integration.": ["Prototipo desarrollado en Unity que explora mecánicas de plataformas 2D e integración de funcionalidades.", "In Unity erstellter Prototyp zur Erkundung von 2D-Platformer-Mechaniken und Feature-Integration."], "Festivals, 2026": ["Festivales, 2026", "Festivals, 2026"], "Claws & Cue Balls on tour": ["Claws & Cue Balls de gira", "Claws & Cue Balls auf Tour"], "Guerrilla Game Festival 2026 and Japan Weekend Madrid 2026.": ["Guerrilla Game Festival 2026 y Japan Weekend Madrid 2026.", "Guerrilla Game Festival 2026 und Japan Weekend Madrid 2026."], "BIG Bilbao 2026: nominated for Best University Video Game.": ["BIG Bilbao 2026: nominado a Mejor Videojuego Universitario.", "BIG Bilbao 2026: nominiert als bestes Hochschul-Videospiel."], "Hardware & robotics": ["Hardware y robótica", "Hardware & Robotik"], "16th of 82 teams": ["Lugar 16 de 82 equipos", "Platz 16 von 82 Teams"], "CANSAT 2023: ground station": ["CANSAT 2023: estación terrena", "CANSAT 2023: Bodenstation"], "Iberoamerican Satellite Contest. Built the ground station and the data acquisition program that received the can-sized satellite telemetry after launch: speed, altitude, temperature, atmospheric pressure, humidity, acceleration and orientation, and GPS position.": ["Concurso Iberoamericano de Satélites. Desarrollé la estación terrena y el programa de adquisición de datos que recibía la telemetría del satélite enlatado tras el lanzamiento: velocidad, altitud, temperatura, presión atmosférica, humedad, aceleración y orientación, y posición GPS.", "Iberoamerikanischer Satellitenwettbewerb. Aufbau der Bodenstation und des Datenerfassungsprogramms, das nach dem Start die Telemetrie des dosengroßen Satelliten empfing: Geschwindigkeit, Höhe, Temperatur, Luftdruck, Luftfeuchtigkeit, Beschleunigung und Lage sowie GPS-Position."], "1st place": ["Primer lugar", "1. Platz"], "Robotics contest at IEU University, as an external participant. Assembled the robot, wired its circuit and programmed it in Arduino. Fully autonomous sumo robot.": ["Concurso de robótica en la Universidad IEU, como participante externo. Ensamblé el robot, conecté su circuito y lo programé en Arduino. Robot de sumo completamente autónomo.", "Robotikwettbewerb an der IEU-Universität, als externer Teilnehmer. Roboter montiert, Schaltung verdrahtet und in Arduino programmiert. Vollständig autonomer Sumo-Roboter."], "Line follower robot": ["Robot seguidor de línea", "Linienfolger-Roboter"], "Designed the circuit, assembled the robot and programmed its Arduino controller. Fully autonomous line-following robot.": ["Diseñé el circuito, ensamblé el robot y programé su controlador en Arduino. Robot seguidor de línea completamente autónomo.", "Schaltung entworfen, Roboter montiert und seinen Arduino-Controller programmiert. Vollständig autonomer Linienfolger."], "Innovation contest 2019": ["Concurso de innovación 2019", "Innovationswettbewerb 2019"], "Preventive safety circuit": ["Circuito preventivo de seguridad", "Präventive Sicherheitsschaltung"], "Circuit design, no code. Motion and fluid-detection sensors trigger a water valve that shuts off when an earthquake or similar disaster is detected, so the system acts by itself and staff can use their time to get to safety.": ["Diseño de circuito, sin código. Sensores de movimiento y de detección de fluidos accionan una válvula de agua que se cierra al detectar un sismo o un desastre similar, para que el sistema actúe por sí solo y el personal pueda usar su tiempo en ponerse a salvo.", "Schaltungsdesign ohne Code. Bewegungs- und Flüssigkeitssensoren lösen ein Wasserventil aus, das bei einem Erdbeben oder einer ähnlichen Katastrophe schließt, damit das System selbstständig handelt und das Personal sich in Sicherheit bringen kann."], "Sumobot 2025, IEU University": ["Sumobot 2025, Universidad IEU", "Sumobot 2025, IEU-Universität"], "First place": ["Primer lugar", "Erster Platz"], "16th place out of 82 teams": ["Lugar 16 de 82 equipos", "Platz 16 von 82 Teams"], "Associate Game Producer.": ["Associate Game Producer.", "Associate Game Producer."], "Robotics & AI project management and game production.": ["Gestión de proyectos de robótica e IA y producción de videojuegos.", "Projektmanagement für Robotik & KI und Spieleproduktion."], "Game production": ["Producción de videojuegos", "Spieleproduktion"], "Associate Game Producer": ["Associate Game Producer", "Associate Game Producer"], "Co-producer on three released games": ["Coproductor de tres juegos publicados", "Co-Producer von drei veröffentlichten Spielen"], "Master's final project, Unreal Engine 5": ["Trabajo Final de Máster, Unreal Engine 5", "Masterarbeit, Unreal Engine 5"], "Shown at Guerrilla Game Festival and Japan Weekend Madrid 2026; nominated for Best University Video Game at BIG Bilbao 2026. Coming soon to Steam.": ["Presentado en Guerrilla Game Festival y Japan Weekend Madrid 2026; nominado a Mejor Videojuego Universitario en BIG Bilbao 2026. Próximamente en Steam.", "Gezeigt beim Guerrilla Game Festival und bei der Japan Weekend Madrid 2026; nominiert als bestes Hochschul-Videospiel beim BIG Bilbao 2026. Bald auf Steam."], "Game jam, Easy FPS Editor": ["Game jam, Easy FPS Editor", "Game Jam, Easy FPS Editor"], "Co-producer, plus technical design and technical writing. The most popular game of its game jam.": ["Coproductor, además de diseño técnico y redacción técnica. El juego más popular de su game jam.", "Co-Producer, dazu technisches Design und technische Dokumentation. Das beliebteste Spiel seiner Game Jam."], "Game jam, Unity 6.3": ["Game jam, Unity 6.3", "Game Jam, Unity 6.3"], "Co-producer. Finalist for best game of its game jam.": ["Coproductor. Finalista a mejor juego de su game jam.", "Co-Producer. Finalist für das beste Spiel seiner Game Jam."], "Control a cat on a pool table where every shot is a tactical decision. Master the English (spin) system to control the cue ball and clear enemies before they overrun the table. Coming soon to Steam.": ["Controla a un gato sobre una mesa de billar donde cada tiro es una decisión táctica. Domina el efecto de la bola blanca para controlarla y eliminar a los enemigos antes de que invadan la mesa. Próximamente en Steam.", "Steuere eine Katze auf einem Billardtisch, auf dem jeder Stoß eine taktische Entscheidung ist. Beherrsche den Effet, um die weiße Kugel zu kontrollieren und die Gegner zu besiegen, bevor sie den Tisch überrennen. Bald auf Steam."], "↑ Coming soon to Steam": ["↑ Próximamente en Steam", "↑ Bald auf Steam"], "Co-producer on four released games": ["Coproductor de cuatro juegos publicados", "Co-Producer von vier veröffentlichten Spielen"], "Every production ran on scheduled weekly meetings and 1:1 sessions with the team. On the two game jams I added dailies, and also handled the final implementation and the release builds.": ["Todas las producciones se llevaron con reuniones semanales programadas y sesiones 1:1 con el equipo. En las dos game jams sumé dailies y también me encargué de la implementación final y de las builds de publicación.", "Alle Produktionen liefen mit festen wöchentlichen Meetings und 1:1-Gesprächen im Team. Bei den beiden Game Jams kamen Dailies hinzu, und ich übernahm auch die finale Implementierung und die Release-Builds."], "Team project, Unity": ["Proyecto en equipo, Unity", "Teamprojekt, Unity"], "Co-producer. Weekly meetings and 1:1 sessions, Trello task management, a shared GitHub repository and Git LFS for heavy assets.": ["Coproductor. Reuniones semanales y sesiones 1:1, gestión de tareas en Trello, repositorio compartido en GitHub y Git LFS para assets pesados.", "Co-Producer. Wöchentliche Meetings und 1:1-Gespräche, Aufgabenmanagement in Trello, gemeinsames GitHub-Repository und Git LFS für große Assets."], "Co-producer with dailies and 1:1 sessions, plus technical design, technical writing, final implementation and the release build. The most popular game of its game jam.": ["Coproductor con dailies y sesiones 1:1, además de diseño técnico, redacción técnica, implementación final y la build de publicación. El juego más popular de su game jam.", "Co-Producer mit Dailies und 1:1-Gesprächen, dazu technisches Design, technische Dokumentation, finale Implementierung und der Release-Build. Das beliebteste Spiel seiner Game Jam."], "Co-producer with dailies and 1:1 sessions, plus final implementation and the release builds. Finalist for best game of its game jam.": ["Coproductor con dailies y sesiones 1:1, además de la implementación final y las builds de publicación. Finalista a mejor juego de su game jam.", "Co-Producer mit Dailies und 1:1-Gesprächen, dazu finale Implementierung und Release-Builds. Finalist für das beste Spiel seiner Game Jam."], "Electronic Engineer / Cyber-Physical Systems": ["Ingeniero Electrónico / Sistemas Ciberfísicos", "Elektroingenieur / Cyber-Physische Systeme"], "Electronic Engineer specialized in cyber-physical systems: robotics, circuit design, embedded control and data acquisition. Trained at Instituto Tecnológico de Puebla and TH Köln (KOSPIE-DAAD exchange), with industrial robotics certifications earned at Volkswagen AG. Open to relocation.": ["Ingeniero Electrónico especializado en sistemas ciberfísicos: robótica, diseño de circuitos, control embebido y adquisición de datos. Formado en el Instituto Tecnológico de Puebla y en la TH Köln (intercambio KOSPIE-DAAD), con certificaciones de robótica industrial obtenidas en Volkswagen AG. Disponible para reubicarme.", "Elektroingenieur mit Schwerpunkt cyber-physische Systeme: Robotik, Schaltungsdesign, eingebettete Steuerung und Datenerfassung. Ausgebildet am Instituto Tecnológico de Puebla und an der TH Köln (KOSPIE-DAAD-Austausch), mit Zertifizierungen in Industrierobotik bei der Volkswagen AG. Umzugsbereit."], "Industry experience": ["Experiencia en la industria", "Berufserfahrung"], "Robotics & AI, Wolfsburg, 2024": ["Robótica e IA, Wolfsburgo, 2024", "Robotik & KI, Wolfsburg, 2024"], "Intern in the Robotics & AI department. Certified on ArtiMinds RPS and Universal Robots e-Series & CB3 programming, sponsored by Volkswagen AG.": ["Practicante en el área de Robótica e IA. Certificado en programación con ArtiMinds RPS y Universal Robots e-Series y CB3, patrocinado por Volkswagen AG.", "Praktikant im Bereich Robotik & KI. Zertifiziert in der Programmierung mit ArtiMinds RPS und Universal Robots e-Series & CB3, gefördert von der Volkswagen AG."], "// software_workflow": ["// flujo_de_software", "// software_workflow"], "Programming in C, C++, C# and Python, including Arduino controllers, with Visual Studio and Visual Studio Code. Version control with Git, GitHub, GitLab and Sourcetree, using Git LFS for large files. Real-time and VR software in Unity and Unreal Engine, on solo and multidisciplinary team projects.": ["Programación en C, C++, C# y Python, incluidos controladores con Arduino, en Visual Studio y Visual Studio Code. Control de versiones con Git, GitHub, GitLab y Sourcetree, con Git LFS para archivos grandes. Software en tiempo real y de VR en Unity y Unreal Engine, en proyectos individuales y en equipos multidisciplinarios.", "Programmierung in C, C++, C# und Python, einschließlich Arduino-Steuerungen, mit Visual Studio und Visual Studio Code. Versionskontrolle mit Git, GitHub, GitLab und Sourcetree, mit Git LFS für große Dateien. Echtzeit- und VR-Software in Unity und Unreal Engine, allein und in multidisziplinären Teams."]};
+(function () {
+  var FOCI = ['design', 'engineering', 'pm'];
+  var body = document.body;
 
-  function setLang(lang) {
-    currentLang = lang;
-    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
-    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
-      const val = el.getAttribute('data-' + lang);
-      if (val !== null) el.innerHTML = val;
+  function store(key, value) {
+    try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (e) { return null; }
+  }
+
+  function setTheme(theme) {
+    body.setAttribute('data-theme', theme);
+    document.querySelectorAll('[data-theme-set]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === theme ? 'true' : 'false');
+    });
+    store('acr-theme', theme);
+  }
+
+  function setFocus(focus, push) {
+    if (FOCI.indexOf(focus) < 0) focus = 'design';
+    document.querySelectorAll('[data-skin]').forEach(function (m) {
+      m.hidden = m.getAttribute('data-skin') !== focus;
+    });
+    document.querySelectorAll('[data-focus]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-focus') === focus ? 'true' : 'false');
+    });
+    if (push) {
+      var url = new URL(window.location.href);
+      if (focus === 'design') url.searchParams.delete('focus'); else url.searchParams.set('focus', focus);
+      history.replaceState(null, '', url);
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function setSpec(i) {
+    document.querySelectorAll('[data-spec]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-spec') === String(i) ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-spanel]').forEach(function (p) {
+      p.hidden = p.getAttribute('data-spanel') !== String(i);
     });
   }
 
-  function switchTab(id, e) {
-    if (e) e.stopPropagation();
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.getElementById('panel-' + id).classList.add('active');
-    if (e && e.currentTarget) e.currentTarget.classList.add('active');
-  }
-
-  function loadImage(input) {
-    const file = input.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      const ph = input.closest('.img-placeholder');
-      ph.querySelector('img').src = e.target.result;
-      ph.classList.add('has-image');
-    };
-    reader.readAsDataURL(file);
-  }
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), 80);
-        observer.unobserve(entry.target);
+  var LANGS = ['en', 'es', 'de'];
+  var textNodes = [];
+  var attrNodes = [];
+  (function collect() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.parentNode || /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) return NodeFilter.FILTER_REJECT;
+        return TR[n.nodeValue.trim()] ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
-  }, { threshold: 0.1 });
+    var n;
+    while ((n = walker.nextNode())) textNodes.push({ node: n, en: n.nodeValue });
+    document.querySelectorAll('[alt],[aria-label]').forEach(function (el) {
+      ['alt', 'aria-label'].forEach(function (a) {
+        var v = el.getAttribute(a);
+        if (v && TR[v.trim()]) attrNodes.push({ el: el, attr: a, en: v });
+      });
+    });
+  })();
 
-  document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+  function tr(en, lang) {
+    if (lang === 'en') return en;
+    var key = en.trim();
+    var hit = TR[key];
+    if (!hit) return en;
+    return en.replace(key, hit[lang === 'es' ? 0 : 1]);
+  }
 
-  setLang('en');
+  function setLang(lang, push) {
+    if (LANGS.indexOf(lang) < 0) lang = 'en';
+    document.documentElement.lang = lang;
+    textNodes.forEach(function (t) { t.node.nodeValue = tr(t.en, lang); });
+    attrNodes.forEach(function (t) { t.el.setAttribute(t.attr, tr(t.en, lang)); });
+    document.querySelectorAll('[data-lang-set]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang-set') === lang ? 'true' : 'false');
+    });
+    store('acr-lang', lang);
+    if (push) {
+      var url = new URL(window.location.href);
+      if (lang === 'en') url.searchParams.delete('lang'); else url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url);
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button');
+    if (!t) return;
+    if (t.hasAttribute('data-focus')) setFocus(t.getAttribute('data-focus'), true);
+    else if (t.hasAttribute('data-theme-set')) setTheme(t.getAttribute('data-theme-set'));
+    else if (t.hasAttribute('data-spec')) setSpec(t.getAttribute('data-spec'));
+    else if (t.hasAttribute('data-lang-set')) setLang(t.getAttribute('data-lang-set'), true);
+  });
+
+  setTheme(store('acr-theme') || 'dark');
+  setFocus(new URLSearchParams(window.location.search).get('focus') || 'design', false);
+  setSpec(0);
+  var params = new URLSearchParams(window.location.search);
+  var navLang = (navigator.language || 'en').slice(0, 2);
+  setLang(params.get('lang') || store('acr-lang') || (LANGS.indexOf(navLang) >= 0 ? navLang : 'en'), false);
+})();
+
 </script>
 </body>
 </html>
